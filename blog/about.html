@@ -24,6 +24,11 @@ header.site .sub{color:var(--muted);font-size:14px}
 header.site .about{float:right;font-size:14px;margin-top:8px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:48px;padding:18px 0 40px}
 
+button.copy{font:inherit;font-size:14px;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;margin:0 0 22px}
+button.copy:active{transform:scale(.97)}
+.endcopy{text-align:center;margin-top:28px}.endcopy button.copy{margin:0}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:rgba(30,28,24,.92);color:#fff;font-size:14px;padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 article h1{font-family:var(--serif);font-size:26px;line-height:1.4;margin:26px 0 8px}
 .meta{color:var(--muted);font-size:14px;margin-bottom:26px}
 .body{font-family:var(--serif);font-size:18px}

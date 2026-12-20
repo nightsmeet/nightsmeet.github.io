@@ -26,6 +26,11 @@ header.site .sub{color:var(--muted);font-size:14px}
 header.site .about{float:right;font-size:14px;margin-top:8px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:48px;padding:18px 0 40px}
 
+button.copy{font:inherit;font-size:14px;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;margin:0 0 22px}
+button.copy:active{transform:scale(.97)}
+.endcopy{text-align:center;margin-top:28px}.endcopy button.copy{margin:0}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:rgba(30,28,24,.92);color:#fff;font-size:14px;padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 article h1{font-family:var(--serif);font-size:26px;line-height:1.4;margin:26px 0 8px}
 .meta{color:var(--muted);font-size:14px;margin-bottom:26px}
 .body{font-family:var(--serif);font-size:18px}
@@ -41,6 +46,7 @@ nav.pn a{max-width:48%}nav.pn .r{text-align:right;margin-left:auto}
 <header class="site"><a class="name" href="../">老腌肉的博客</a><a class="about" href="../about.html">关于我</a></header>
 <article><h1>欧游札记之徜徉法兰西(DAY4.3凡高的阿尔勒)</h1>
 <div class="meta">老腌肉 · 2015-10-29 19:24 · <a href="https://blog.sina.com.cn/s/blog_6d8e03e70102vwah.html" rel="nofollow">新浪原文</a> · <a href="../md/2015-10-29-02vwah.md">Markdown 存档</a></div>
+<button class="copy" type="button" data-url="https://nightsmeet.github.io/blog/posts/2015-10-29-02vwah.html">🔗 复制本文链接</button>
 <div class="body"><p><figure><img alt="罗纳河畔凡高走过的路" loading="lazy" src="../img/0020o9UPgy6WxsOcqWU2c.jpg"/><figcaption>罗纳河畔凡高走过的路</figcaption></figure>
 </p>
 <p>穿过了伫立着罗马方尖碑的共和广场，在古老的罗马式圣托菲姆教堂里面悄悄地转了一圈，我们便直接前往鼎鼎大名的凡高医院探寻其留下的踪迹。这家医院在整个阿尔勒的罗马建筑群里其貌不扬，如果不是事先做了功课估计压根都不会想到这座外墙脏兮兮门楣上刻着“HOTEL
@@ -77,6 +83,20 @@ DIEU”字样的建筑曾经住过史上最伟大的印象派画家文森特•�
 </p>
 <p>在罗纳河边与凡高的阿尔勒道别后踏上了返回阿维尼翁老车站的列车并顺利赶上一辆shuttle回到TGV车站酒店，酒店附近比较荒凉，超市餐馆商店一概欠奉，惟有默默注视着窗外逐渐由浅蓝变成深蓝最后变为墨蓝的天空上轻轻掠过的一缕缕絮状红霞，憧憬着第二天经典薰衣草小镇一日游的行程，不知不觉进入了梦乡。​</p>
 <p><figure><img alt="阿维尼翁的晚霞" loading="lazy" src="../img/0020o9UPgy6Wxtt9S1D65.jpg"/><figcaption>阿维尼翁的晚霞</figcaption></figure>
-</p></div></article>
+</p></div>
+<div class="endcopy"><button class="copy" type="button" data-url="https://nightsmeet.github.io/blog/posts/2015-10-29-02vwah.html">🔗 复制本文链接</button></div></article>
 <nav class="pn"><a href="2015-10-28-02vwaf.html">← 欧游札记之徜徉法兰西(DAY4.2古罗马的阿尔勒)</a><a class="r" href="2015-10-30-02vwi8.html">欧游札记之徜徉法兰西(DAY5.1 泉水小镇-塞农克圣母修道院) →</a></nav>
-<footer>原载于新浪博客，迁入 GitHub 存档。<a href="../">返回目录</a> · <a href="../about.html">关于我 / 联系我</a></footer></div></body></html>
+<footer>原载于新浪博客，迁入 GitHub 存档。<a href="../">返回目录</a> · <a href="../about.html">关于我 / 联系我</a></footer></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var t=document.getElementById('toast'),h;
+function tip(m){t.textContent=m;t.classList.add('on');clearTimeout(h);h=setTimeout(function(){t.classList.remove('on')},1800);}
+function fallback(u){var a=document.createElement('textarea');a.value=u;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,u.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok;}
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+var u=b.getAttribute('data-url');
+var done=function(){tip('链接已复制')},fail=function(){if(fallback(u))done();else window.prompt('请长按复制本文链接：',u);};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,fail);}else fail();
+});});
+})();
+</script></body></html>

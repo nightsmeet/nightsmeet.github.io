@@ -26,6 +26,11 @@ header.site .sub{color:var(--muted);font-size:14px}
 header.site .about{float:right;font-size:14px;margin-top:8px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:48px;padding:18px 0 40px}
 
+button.copy{font:inherit;font-size:14px;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;margin:0 0 22px}
+button.copy:active{transform:scale(.97)}
+.endcopy{text-align:center;margin-top:28px}.endcopy button.copy{margin:0}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:rgba(30,28,24,.92);color:#fff;font-size:14px;padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 article h1{font-family:var(--serif);font-size:26px;line-height:1.4;margin:26px 0 8px}
 .meta{color:var(--muted);font-size:14px;margin-bottom:26px}
 .body{font-family:var(--serif);font-size:18px}
@@ -41,6 +46,7 @@ nav.pn a{max-width:48%}nav.pn .r{text-align:right;margin-left:auto}
 <header class="site"><a class="name" href="../">老腌肉的博客</a><a class="about" href="../about.html">关于我</a></header>
 <article><h1>欧游札记之徜徉法兰西(DAY10.2阿讷西城堡)</h1>
 <div class="meta">老腌肉 · 2015-11-19 22:48 · <a href="https://blog.sina.com.cn/s/blog_6d8e03e70102vyk9.html" rel="nofollow">新浪原文</a> · <a href="../md/2015-11-19-02vyk9.md">Markdown 存档</a></div>
+<button class="copy" type="button" data-url="https://nightsmeet.github.io/blog/posts/2015-11-19-02vyk9.html">🔗 复制本文链接</button>
 <div class="body"><p><figure><img alt="阿讷西城堡内广场" loading="lazy" src="../img/0020o9UPty6X6xeEJFp3b.jpg"/><figcaption>阿讷西城堡内广场</figcaption></figure>
 </p>
 <p>DAY 10.2  阿讷西城堡</p>
@@ -72,6 +78,20 @@ nav.pn a{max-width:48%}nav.pn .r{text-align:right;margin-left:auto}
 </p>
 <p>临上船前，女儿在路边发现了一只身残志坚的灰鸽子，双爪的脚趾不知是因为疾病还是被其他动物伤害原因已消失不见，只剩下脚踝以上部分支撑着身体，但仍然精神抖擞地在我们面前昂然而过、展翅高飞，看到这只顽强生存的“鸽坚强”，不由想起以前在南非开普敦桌山上偶遇的一位无腿残疾人，独自一人拄着铝合金拐杖在艰难地攀登，夕阳下拖下了长长的背影，一人一鸽，何其相似！依稀记得某位哲人曾说过：“万物皆有生存的权利和追求美好的自由，即便它并不是那么完美”，将此语献给阿讷西湖的“鸽坚强”和倾心守护阿讷西湖的人们吧！</p>
 <p><figure><img alt="鸽坚强" loading="lazy" src="../img/0020o9UPty6X6xZIDvy90.jpg"/><figcaption>鸽坚强</figcaption></figure>
-</p></div></article>
+</p></div>
+<div class="endcopy"><button class="copy" type="button" data-url="https://nightsmeet.github.io/blog/posts/2015-11-19-02vyk9.html">🔗 复制本文链接</button></div></article>
 <nav class="pn"><a href="2015-11-18-02vyk7.html">← 欧游札记之徜徉法兰西(DAY10.1阿讷西小岛宫)</a><a class="r" href="2015-11-20-02vyk6.html">欧游札记之徜徉法兰西(DAY10.3阿讷西湖) →</a></nav>
-<footer>原载于新浪博客，迁入 GitHub 存档。<a href="../">返回目录</a> · <a href="../about.html">关于我 / 联系我</a></footer></div></body></html>
+<footer>原载于新浪博客，迁入 GitHub 存档。<a href="../">返回目录</a> · <a href="../about.html">关于我 / 联系我</a></footer></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var t=document.getElementById('toast'),h;
+function tip(m){t.textContent=m;t.classList.add('on');clearTimeout(h);h=setTimeout(function(){t.classList.remove('on')},1800);}
+function fallback(u){var a=document.createElement('textarea');a.value=u;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,u.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok;}
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+var u=b.getAttribute('data-url');
+var done=function(){tip('链接已复制')},fail=function(){if(fallback(u))done();else window.prompt('请长按复制本文链接：',u);};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,fail);}else fail();
+});});
+})();
+</script></body></html>

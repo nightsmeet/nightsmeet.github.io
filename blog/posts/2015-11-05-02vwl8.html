@@ -26,6 +26,11 @@ header.site .sub{color:var(--muted);font-size:14px}
 header.site .about{float:right;font-size:14px;margin-top:8px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:48px;padding:18px 0 40px}
 
+button.copy{font:inherit;font-size:14px;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;margin:0 0 22px}
+button.copy:active{transform:scale(.97)}
+.endcopy{text-align:center;margin-top:28px}.endcopy button.copy{margin:0}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:rgba(30,28,24,.92);color:#fff;font-size:14px;padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 article h1{font-family:var(--serif);font-size:26px;line-height:1.4;margin:26px 0 8px}
 .meta{color:var(--muted);font-size:14px;margin-bottom:26px}
 .body{font-family:var(--serif);font-size:18px}
@@ -41,6 +46,7 @@ nav.pn a{max-width:48%}nav.pn .r{text-align:right;margin-left:auto}
 <header class="site"><a class="name" href="../">老腌肉的博客</a><a class="about" href="../about.html">关于我</a></header>
 <article><h1>欧游札记之徜徉法兰西(DAY6.3马赛圣维克多修道院-马赛鱼汤)</h1>
 <div class="meta">老腌肉 · 2015-11-05 22:13 · <a href="https://blog.sina.com.cn/s/blog_6d8e03e70102vwl8.html" rel="nofollow">新浪原文</a> · <a href="../md/2015-11-05-02vwl8.md">Markdown 存档</a></div>
+<button class="copy" type="button" data-url="https://nightsmeet.github.io/blog/posts/2015-11-05-02vwl8.html">🔗 复制本文链接</button>
 <div class="body"><p><figure><img alt="马赛老港" loading="lazy" src="../img/0020o9UPgy6WDRoEi19ef.jpg"/><figcaption>马赛老港</figcaption></figure>
 </p>
 <p>DAY 6.3  马赛圣维克多修道院-马赛鱼汤</p>
@@ -78,6 +84,20 @@ Galinettes餐厅对付一顿得了，于是我们一家三口踏正九点便第�
 </p>
 <p>买完单的时候天色也逐渐暗下来了，但天空尚有余光，所以我们大胆地做了一个现在回想都有些后怕的决定——走路回酒店。其实从马赛老港走到酒店估计也就二、三十分钟左右的路程，不过心里还是对网上传言的马赛令人堪忧的治安环境颇为忐忑，因此尽量选择了路灯看起来比较明亮的大马路，两大人中间夹着一小孩左顾右盼保持警惕地快速前行。随着夜色渐浓，行人变稀，貌似街头游荡者开始出现，我们的心情也愈发紧张，拽着小孩的手心也汗涔涔的，好不容易走跑并用地回到了酒店附近的马赛火车站广场的时候，又被广场台阶上几个嘻哈风格的小混混行注目礼搞得心里发毛，诸多担惊受怕后总算有惊无险地回到了酒店，还是古话说得好“小心驶得万年船啊！”​</p>
 <p><figure><img alt="马赛街道" loading="lazy" src="../img/0020o9UPgy6WDRWJeJA9a.jpg"/><figcaption>马赛街道</figcaption></figure>
-</p></div></article>
+</p></div>
+<div class="endcopy"><button class="copy" type="button" data-url="https://nightsmeet.github.io/blog/posts/2015-11-05-02vwl8.html">🔗 复制本文链接</button></div></article>
 <nav class="pn"><a href="2015-11-04-02vwla.html">← 欧游札记之徜徉法兰西(DAY6.2阿维尼翁圣贝内泽桥-马赛圣母守望院)</a><a class="r" href="2015-11-06-02vx6h.html">欧游札记之徜徉法兰西(DAY7.1尼斯-摩纳哥) →</a></nav>
-<footer>原载于新浪博客，迁入 GitHub 存档。<a href="../">返回目录</a> · <a href="../about.html">关于我 / 联系我</a></footer></div></body></html>
+<footer>原载于新浪博客，迁入 GitHub 存档。<a href="../">返回目录</a> · <a href="../about.html">关于我 / 联系我</a></footer></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var t=document.getElementById('toast'),h;
+function tip(m){t.textContent=m;t.classList.add('on');clearTimeout(h);h=setTimeout(function(){t.classList.remove('on')},1800);}
+function fallback(u){var a=document.createElement('textarea');a.value=u;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,u.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok;}
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+var u=b.getAttribute('data-url');
+var done=function(){tip('链接已复制')},fail=function(){if(fallback(u))done();else window.prompt('请长按复制本文链接：',u);};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,fail);}else fail();
+});});
+})();
+</script></body></html>

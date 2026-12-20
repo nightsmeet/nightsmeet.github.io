@@ -26,6 +26,11 @@ header.site .sub{color:var(--muted);font-size:14px}
 header.site .about{float:right;font-size:14px;margin-top:8px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:48px;padding:18px 0 40px}
 
+button.copy{font:inherit;font-size:14px;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;margin:0 0 22px}
+button.copy:active{transform:scale(.97)}
+.endcopy{text-align:center;margin-top:28px}.endcopy button.copy{margin:0}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:rgba(30,28,24,.92);color:#fff;font-size:14px;padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 article h1{font-family:var(--serif);font-size:26px;line-height:1.4;margin:26px 0 8px}
 .meta{color:var(--muted);font-size:14px;margin-bottom:26px}
 .body{font-family:var(--serif);font-size:18px}
@@ -41,6 +46,7 @@ nav.pn a{max-width:48%}nav.pn .r{text-align:right;margin-left:auto}
 <header class="site"><a class="name" href="../">老腌肉的博客</a><a class="about" href="../about.html">关于我</a></header>
 <article><h1>欧游札记之火舞西班牙(Day2奎尔公园—圣保罗医院—巴特略之家—加泰罗尼亚音乐厅—毕加索博物馆）</h1>
 <div class="meta">老腌肉 · 2020-02-05 20:43 · <a href="https://blog.sina.com.cn/s/blog_6d8e03e70102yp42.html" rel="nofollow">新浪原文</a> · <a href="../md/2020-02-05-02yp42.md">Markdown 存档</a></div>
+<button class="copy" type="button" data-url="https://nightsmeet.github.io/blog/posts/2020-02-05-02yp42.html">🔗 复制本文链接</button>
 <div class="body"><figure><img alt="" loading="lazy" src="../img/0020o9UPzy7AINWXa1T45_690.jpg"/></figure><br/>
 <p>奎尔公园</p>
 
@@ -146,6 +152,20 @@ Day2广州—巴塞罗那—奎尔公园—圣保罗医院—巴特略之家—�
 
 <p>趁着天色尚早，抱着试试看的心理，拥拥攘攘地排了一个小时队挤进了毕加索博物馆，这里主要展示了毕加索九岁到“蓝色时期”的作品，尽管笔法画工略微稚嫩，但其现代派艺术风格已初具雏形，结合晚年创作的以委拉斯凯兹的《宫娥》为原型的连载作品来看，可以清楚地看清其绘画技艺及风格日趋成熟的时间脉络。这位出生于西班牙南部马拉加的绘画天才同时也是思想进步人士，曾经和海明威、白求恩等以不同形式参加过国际纵队投入
 “西班牙内战”对抗法西斯佛朗哥政权，内战失败后离开西班牙流亡法国，参加了法国共产党，却再也没有回到伤心地。所以尽管他艺术上取得了令人难以企及的成就，成为第一个活着看见自己作品被卢浮宫收藏的画家，但其政治抱负和信仰无法在祖国实现，成为其一生永远的遗憾，以至于不愿再次回到西班牙，面对曾经的失落和伤痛。</p>
-<br/></div></article>
+<br/></div>
+<div class="endcopy"><button class="copy" type="button" data-url="https://nightsmeet.github.io/blog/posts/2020-02-05-02yp42.html">🔗 复制本文链接</button></div></article>
 <nav class="pn"><a href="2020-02-05-02yp41.html">← 欧游札记之火舞西班牙（Day1广州—巴塞罗那）</a><a class="r" href="2020-02-05-02yp4c.html">欧游札记之火舞西班牙(Day3巴塞罗那—圣家堂—巴塞主教堂—哥伦布塔—奥林匹克港) →</a></nav>
-<footer>原载于新浪博客，迁入 GitHub 存档。<a href="../">返回目录</a> · <a href="../about.html">关于我 / 联系我</a></footer></div></body></html>
+<footer>原载于新浪博客，迁入 GitHub 存档。<a href="../">返回目录</a> · <a href="../about.html">关于我 / 联系我</a></footer></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var t=document.getElementById('toast'),h;
+function tip(m){t.textContent=m;t.classList.add('on');clearTimeout(h);h=setTimeout(function(){t.classList.remove('on')},1800);}
+function fallback(u){var a=document.createElement('textarea');a.value=u;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,u.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok;}
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+var u=b.getAttribute('data-url');
+var done=function(){tip('链接已复制')},fail=function(){if(fallback(u))done();else window.prompt('请长按复制本文链接：',u);};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,fail);}else fail();
+});});
+})();
+</script></body></html>

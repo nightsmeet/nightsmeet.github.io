@@ -26,6 +26,11 @@ header.site .sub{color:var(--muted);font-size:14px}
 header.site .about{float:right;font-size:14px;margin-top:8px}
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:48px;padding:18px 0 40px}
 
+button.copy{font:inherit;font-size:14px;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;margin:0 0 22px}
+button.copy:active{transform:scale(.97)}
+.endcopy{text-align:center;margin-top:28px}.endcopy button.copy{margin:0}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:rgba(30,28,24,.92);color:#fff;font-size:14px;padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 article h1{font-family:var(--serif);font-size:26px;line-height:1.4;margin:26px 0 8px}
 .meta{color:var(--muted);font-size:14px;margin-bottom:26px}
 .body{font-family:var(--serif);font-size:18px}
@@ -41,6 +46,7 @@ nav.pn a{max-width:48%}nav.pn .r{text-align:right;margin-left:auto}
 <header class="site"><a class="name" href="../">老腌肉的博客</a><a class="about" href="../about.html">关于我</a></header>
 <article><h1>欧游札记之火舞西班牙（Day10科尔多瓦——大清真寺）</h1>
 <div class="meta">老腌肉 · 2020-02-08 10:32 · <a href="https://blog.sina.com.cn/s/blog_6d8e03e70102yp54.html" rel="nofollow">新浪原文</a> · <a href="../md/2020-02-08-02yp54.md">Markdown 存档</a></div>
+<button class="copy" type="button" data-url="https://nightsmeet.github.io/blog/posts/2020-02-08-02yp54.html">🔗 复制本文链接</button>
 <div class="body"><p><figure><img alt="科尔多瓦大清真寺" loading="lazy" src="../img/0020o9UPzy7AMR1UI5fa5.jpg"/><figcaption>科尔多瓦大清真寺</figcaption></figure>
 </p>
 <p>Day10 科尔多瓦——大清真寺</p>
@@ -114,6 +120,20 @@ nav.pn a{max-width:48%}nav.pn .r{text-align:right;margin-left:auto}
 <p><figure><img alt="街边卖艺的吉他老汉" loading="lazy" src="../img/0020o9UPzy7AMSVCyO044.jpg"/><figcaption>街边卖艺的吉他老汉</figcaption></figure>
 </p>
 <p><figure><img alt="屹立不倒的清真塔" loading="lazy" src="../img/0020o9UPzy7AMSGa3D917.jpg"/><figcaption>屹立不倒的清真塔</figcaption></figure>
-</p></div></article>
+</p></div>
+<div class="endcopy"><button class="copy" type="button" data-url="https://nightsmeet.github.io/blog/posts/2020-02-08-02yp54.html">🔗 复制本文链接</button></div></article>
 <nav class="pn"><a href="2020-02-07-02yp4x.html">← 欧游札记之火舞西班牙（Day9格拉纳达—阿尔罕布拉宫）</a><a class="r" href="2020-02-08-02yp55.html">欧游札记之火舞西班牙（Day11马德里——丽池公园） →</a></nav>
-<footer>原载于新浪博客，迁入 GitHub 存档。<a href="../">返回目录</a> · <a href="../about.html">关于我 / 联系我</a></footer></div></body></html>
+<footer>原载于新浪博客，迁入 GitHub 存档。<a href="../">返回目录</a> · <a href="../about.html">关于我 / 联系我</a></footer></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var t=document.getElementById('toast'),h;
+function tip(m){t.textContent=m;t.classList.add('on');clearTimeout(h);h=setTimeout(function(){t.classList.remove('on')},1800);}
+function fallback(u){var a=document.createElement('textarea');a.value=u;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,u.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok;}
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+var u=b.getAttribute('data-url');
+var done=function(){tip('链接已复制')},fail=function(){if(fallback(u))done();else window.prompt('请长按复制本文链接：',u);};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,fail);}else fail();
+});});
+})();
+</script></body></html>
