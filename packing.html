@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>出行用品清单</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--text:#1c1e21;--muted:#6b7280;--line:#e5e7eb;
+        --green:#15803d;--green-bg:#dcfce7;--red:#b91c1c;--red-bg:#fee2e2;--accent:#2563eb}
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#111418;--card:#1c2026;--text:#e8eaed;--muted:#9aa3af;--line:#2c323a;
+          --green:#4ade80;--green-bg:#14301f;--red:#f87171;--red-bg:#3a1a1a;--accent:#60a5fa}
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);
+         padding:14px 16px calc(12px + env(safe-area-inset-top,0px))}
+  h1{margin:0 0 4px;font-size:20px}
+  .sub{color:var(--muted);font-size:13px}
+  .bar{height:8px;background:var(--line);border-radius:99px;margin:12px 0 8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+  .row{display:flex;gap:8px;align-items:center}
+  .grow{flex:1}
+  button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);
+         border-radius:10px;padding:9px 14px;cursor:pointer}
+  button:active{transform:scale(.98)}
+  #confirmBtn{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  #confirmBtn:disabled{opacity:.45;cursor:not-allowed}
+  main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+          padding:6px 14px 10px;margin-bottom:14px}
+  h2{font-size:16px;margin:12px 0 4px}
+  h3{font-size:13px;color:var(--muted);margin:12px 0 2px;font-weight:600}
+  .item{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+  .item:first-of-type{border-top:none}
+  .name{flex:1;font-size:16px;line-height:1.35}
+  .item.bring .name{color:var(--green);font-weight:600}
+  .item.skip .name{color:var(--muted);text-decoration:line-through}
+  .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+  .seg button{border:none;border-radius:0;padding:8px 13px;font-size:14px;background:transparent}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button.on-bring{background:var(--green-bg);color:var(--green);font-weight:700}
+  .seg button.on-skip{background:var(--red-bg);color:var(--red);font-weight:700}
+  #summary{display:none;background:var(--card);border:2px solid var(--accent);
+           border-radius:14px;padding:14px 16px;margin-bottom:14px}
+  #summary.show{display:block}
+  #summary h2{margin-top:0}
+  #summary .grp{margin:10px 0}
+  #summary .grp b{display:block;margin-bottom:4px}
+  #summary .tags{color:var(--muted);font-size:14px;line-height:1.7}
+  #finalNote{font-weight:700;color:var(--green);margin-top:10px}
+  footer{max-width:640px;margin:0 auto;padding:0 14px 34px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧳 出行用品清单</h1>
+  <div class="sub">逐项点「带」或「不带」，全部确认后定稿。状态保存在本机浏览器。</div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="row">
+    <span class="sub grow" id="count"></span>
+    <button id="resetBtn" type="button">重置</button>
+    <button id="confirmBtn" type="button" disabled>确认带的清单</button>
+  </div>
+</header>
+<main>
+  <div id="summary"></div>
+  <div id="list"></div>
+</main>
+<footer>吃 · 穿 · 用 · 行 —— 出发前逐项核对，别落东西。</footer>
+
+<script>
+const DATA = [
+  {cat:"🍜 吃（药品）", items:["消炎药","腹泻药","感冒药","降火药","喉痛药"]},
+  {cat:"👕 穿", items:["夹克","西装（+领带）","羽绒（+厚帽）","衬衣／T恤","内裤",
+                        "长裤／短裤","睡衣／保暖内衣","袜子","鞋"]},
+  {cat:"🧴 用", subs:[
+    {sub:"头与股", items:["摩丝 + 梳子","电剃须刀","牙线","湿厕纸"]},
+    {sub:"电与插", items:["华为手机","苹果手机","电脑／笔记本","蓝牙耳机","充电插头","万用插／充电宝"]},
+    {sub:"伞与帽", items:["折叠大伞","太阳帽"]},
+    {sub:"钱与卡", items:["美金／当地币","信用卡／储蓄卡"]}
+  ]},
+  {cat:"✈️ 行（证件）", items:["护照／APEC 卡","身份证","签证","出境纸"]}
+];
+
+const KEY = "packing-list-v1";
+let state = load();           // {marks:{id:"bring"|"skip"}, finalizedAt:null|string}
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY));
+       if(s && s.marks) return s; }catch(e){}
+  return {marks:{}, finalizedAt:null};
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+const flat = [];              // [{id,name,cat}]
+DATA.forEach((g,gi)=>{
+  const groups = g.subs || [{sub:null, items:g.items}];
+  groups.forEach((sg,si)=> sg.items.forEach((name,ii)=>
+    flat.push({id:gi+"-"+si+"-"+ii, name, cat:g.cat})));
+});
+
+const listEl = document.getElementById("list");
+DATA.forEach((g,gi)=>{
+  const sec = document.createElement("section");
+  sec.innerHTML = "<h2>"+g.cat+"</h2>";
+  const groups = g.subs || [{sub:null, items:g.items}];
+  groups.forEach((sg,si)=>{
+    if(sg.sub){ const h=document.createElement("h3"); h.textContent=sg.sub; sec.appendChild(h); }
+    sg.items.forEach((name,ii)=>{
+      const id = gi+"-"+si+"-"+ii;
+      const div = document.createElement("div");
+      div.className = "item"; div.dataset.id = id;
+      div.innerHTML = '<span class="name"></span><span class="seg">'+
+        '<button type="button" data-v="bring">带</button>'+
+        '<button type="button" data-v="skip">不带</button></span>';
+      div.querySelector(".name").textContent = name;
+      div.querySelectorAll("button").forEach(b=> b.onclick = ()=> setMark(id, b.dataset.v));
+      sec.appendChild(div);
+    });
+  });
+  listEl.appendChild(sec);
+});
+
+function setMark(id, v){
+  if(state.marks[id] === v) delete state.marks[id];   // 再点一次取消
+  else state.marks[id] = v;
+  state.finalizedAt = null;                            // 改动取消定稿
+  save(); render();
+}
+
+document.getElementById("resetBtn").onclick = ()=>{
+  if(confirm("清空全部标记，重新确认？")){
+    state = {marks:{}, finalizedAt:null}; save(); render();
+  }
+};
+
+document.getElementById("confirmBtn").onclick = ()=>{
+  state.finalizedAt = new Date().toISOString();
+  save(); render();
+  document.getElementById("summary").scrollIntoView({behavior:"smooth"});
+};
+
+function render(){
+  const done = flat.filter(f=>state.marks[f.id]).length;
+  document.getElementById("prog").style.width = (done/flat.length*100)+"%";
+  document.getElementById("count").textContent =
+    "已确认 "+done+" / "+flat.length+" 项" +
+    (done<flat.length ? "，还剩 "+(flat.length-done)+" 项" : "，可以定稿");
+  document.getElementById("confirmBtn").disabled = done < flat.length;
+
+  document.querySelectorAll(".item").forEach(div=>{
+    const v = state.marks[div.dataset.id];
+    div.className = "item" + (v ? " "+v : "");
+    div.querySelectorAll("button").forEach(b=>{
+      b.className = (b.dataset.v===v) ? "on-"+v : "";
+    });
+  });
+
+  const sum = document.getElementById("summary");
+  if(state.finalizedAt && done===flat.length){
+    const bring = flat.filter(f=>state.marks[f.id]==="bring");
+    const skip  = flat.filter(f=>state.marks[f.id]==="skip");
+    const byCat = arr => {
+      const m = {};
+      arr.forEach(f=> (m[f.cat]=m[f.cat]||[]).push(f.name));
+      return Object.entries(m).map(([c,ns]) =>
+        '<div class="grp"><b>'+c+'</b><span class="tags">'+ns.join("、")+"</span></div>").join("")
+        || '<div class="tags">（无）</div>';
+    };
+    const t = new Date(state.finalizedAt);
+    const pad = n => String(n).padStart(2,"0");
+    sum.innerHTML = "<h2>✅ 已定稿</h2>"+
+      "<div class='grp'><b>🎒 带（"+bring.length+" 项）</b></div>"+byCat(bring)+
+      "<div class='grp'><b>🚫 不带（"+skip.length+" 项）</b></div>"+byCat(skip)+
+      '<div id="finalNote">定稿时间：'+t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())+
+      " "+pad(t.getHours())+":"+pad(t.getMinutes())+"</div>"+
+      '<div class="sub">如需修改，直接改任意一项，定稿自动取消。</div>';
+    sum.classList.add("show");
+  } else {
+    sum.classList.remove("show"); sum.innerHTML = "";
+  }
+}
+render();
+</script>
+</body>
+</html>
