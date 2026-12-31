@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; connect-src 'self' https://*.tts.speech.microsoft.com wss://*.tts.speech.microsoft.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.elevenlabs.io https://*.tts.speech.microsoft.com wss://*.tts.speech.microsoft.com; form-action 'none'; base-uri 'none'">
 <title>老挝语配音（临时）</title>
 <style>
 :root{--bg:#f5f6f3;--card:#fff;--ink:#1d2a26;--mut:#5d6b66;--line:#d6dcd8;--acc:#0f6b57;--on:#fff;--bad:#a32d22}
@@ -30,11 +30,39 @@ audio{width:100%}progress{width:100%;height:12px;accent-color:var(--acc)}
 </head>
 <body><main>
 <h1>老挝语配音</h1>
-<p class="mut">临时页面，用微软 Azure 云端音色。配完就删除。</p>
+<p class="mut">临时页面，配完就删除。三家云端语音读同一句话，有哪家的密钥就先试哪家。密钥只发给对应的服务商，不会保存，刷新后要重新填。</p>
+<section>
+<h2>样音原文</h2>
+<p class="lo" lang="lo" id="stext"></p>
+<p class="mut" style="margin:0">你好。对不起，我没听懂问题。请慢一点再说一遍。你没有戴头盔，要罚款。</p>
+</section>
 
 <section>
-<h2>1. 填 Azure 密钥</h2>
-<p class="mut">密钥只发给微软，不会保存，也不会上传到本网站。刷新页面后要重新填。</p>
+<h2>Gemini TTS（谷歌）</h2>
+<label for="gk">Gemini API 密钥</label>
+<input id="gk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button id="gb">生成 Gemini 样音</button>
+<div class="msg" id="gm" role="status"></div>
+<div id="gs" hidden>
+<div class="voice"><p>Kore（女声）</p><audio controls id="g0"></audio></div>
+<div class="voice"><p>Charon（男声）</p><audio controls id="g1"></audio></div>
+</div>
+</section>
+
+<section>
+<h2>ElevenLabs</h2>
+<label for="ek">ElevenLabs API 密钥</label>
+<input id="ek" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button id="eb">生成 ElevenLabs 样音</button>
+<div class="msg" id="em" role="status"></div>
+<div id="es" hidden>
+<div class="voice"><p>Alice（女声）</p><audio controls id="e0"></audio></div>
+<div class="voice"><p>George（男声）</p><audio controls id="e1"></audio></div>
+</div>
+</section>
+
+<section>
+<h2>微软 Azure</h2>
 <label for="key">语音服务密钥（KEY 1 或 KEY 2）</label>
 <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
 <label for="region">区域（要和 Azure 资源的一致）</label>
@@ -46,15 +74,9 @@ audio{width:100%}progress{width:100%;height:12px;accent-color:var(--acc)}
 </select>
 <label for="tier">定价层</label>
 <select id="tier"><option value="f">免费 F0</option><option value="s">付费 S0</option></select>
-</section>
-
-<section>
-<h2>2. 听样音</h2>
-<p class="lo" lang="lo" id="stext"></p>
-<p class="mut">你好。对不起，我没听懂问题。请慢一点再说一遍。你没有戴头盔，要罚款。</p>
 <label for="rate">语速</label>
 <select id="rate"><option value="0%">正常</option><option value="-15%">稍慢（−15%）</option><option value="-30%">慢（−30%）</option></select>
-<button id="bs">生成两个样音</button>
+<button id="bs">生成 Azure 样音</button>
 <div class="msg" id="ms" role="status"></div>
 <div id="samples" hidden>
 <div class="voice"><label><input type="radio" name="v" value="lo-LA-KeomanyNeural"> 选 Keomany（女声）</label><audio controls id="a0"></audio></div>
@@ -63,8 +85,8 @@ audio{width:100%}progress{width:100%;height:12px;accent-color:var(--acc)}
 </section>
 
 <section>
-<h2>3. 批量配音</h2>
-<p class="mut" id="need">先听样音，选定一个音色后才能开始。</p>
+<h2>批量配音</h2>
+<p class="mut" id="need">目前只接了 Azure：听过样音、选定音色后才能开始。如果你选 Gemini 或 ElevenLabs，告诉 Claude，再接上批量。</p>
 <button id="bb" disabled>发音准确，开始批量配音</button>
 <button id="bp" class="sec" hidden>暂停</button>
 <div id="pw" hidden style="margin-top:14px"><progress id="pg" value="0" max="1"></progress></div>
@@ -143,6 +165,37 @@ $("bs").onclick=async()=>{
   }catch(e){$("ms").className="msg bad";$("ms").textContent=e.message}
   busy=false;$("bs").disabled=false};
 document.querySelectorAll("[name=v]").forEach(r=>r.onchange=()=>{$("bb").disabled=busy});
+
+/* ---- Gemini / ElevenLabs 样音 ---- */
+const why=async r=>{let t=await r.text();try{const j=JSON.parse(t);t=(j.error&&j.error.message)||(j.detail&&(j.detail.message||j.detail))||t;if(typeof t!=="string")t=JSON.stringify(t)}catch(_){}return "（"+r.status+"）"+t.slice(0,240)};
+async function gemini(voice){
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent",{method:"POST",headers:{"x-goog-api-key":$("gk").value.trim(),"Content-Type":"application/json"},
+    body:JSON.stringify({contents:[{role:"user",parts:[{text:SAMPLE,speech_metadata:{style:"Native Lao speaker from Vientiane, clear and natural"}}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{voice}}}})});
+  if(!r.ok)throw new Error("谷歌没有生成"+await why(r));
+  const j=await r.json(),c=j.candidates&&j.candidates[0],d=((c&&c.content&&c.content.parts)||[]).map(p=>p.inlineData).find(x=>x&&x.data);
+  if(!d)throw new Error("谷歌返回了空录音"+((c&&c.finishReason)?"（"+c.finishReason+"）":"")+"，请再点一次。");
+  const u=Uint8Array.from(atob(d.data),x=>x.charCodeAt(0));
+  if(u[0]===82&&u[1]===73&&u[2]===70&&u[3]===70)return new Blob([u],{type:"audio/wav"});
+  const sr=Number((/rate=(\d+)/.exec(d.mimeType||"")||[])[1])||24000,h=new DataView(new ArrayBuffer(44)),w=(o,x)=>[...x].forEach((ch,i)=>h.setUint8(o+i,ch.charCodeAt(0)));
+  w(0,"RIFF");h.setUint32(4,36+u.length,true);w(8,"WAVEfmt ");h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,sr,true);h.setUint32(28,sr*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,"data");h.setUint32(40,u.length,true);
+  return new Blob([h.buffer,u],{type:"audio/wav"})}
+async function eleven(id){
+  const r=await fetch("https://api.elevenlabs.io/v1/text-to-speech/"+id+"?output_format=mp3_44100_128",{method:"POST",headers:{"xi-api-key":$("ek").value.trim(),"Content-Type":"application/json"},body:JSON.stringify({text:SAMPLE,model_id:"eleven_v4",language_code:"lo"})});
+  if(!r.ok)throw new Error("ElevenLabs 没有生成"+await why(r));
+  return new Blob([await r.arrayBuffer()],{type:"audio/mpeg"})}
+function wire(p,name,make,voices){
+  const url=[];
+  $(p+"b").onclick=async()=>{
+    const m=$(p+"m"),b=$(p+"b");m.className="msg";
+    if(!$(p+"k").value.trim()){m.className="msg bad";m.textContent="请先填密钥。";return}
+    b.disabled=true;$(p+"s").hidden=true;m.textContent="正在生成…";
+    try{
+      for(let i=0;i<2;i++){const f=await make(voices[i]);if(url[i])URL.revokeObjectURL(url[i]);$(p+i).src=url[i]=URL.createObjectURL(f)}
+      $(p+"s").hidden=false;m.textContent="好了，点播放听一听。";
+    }catch(e){m.className="msg bad";m.textContent=e instanceof TypeError?"连不上 "+name+"，请检查手机网络后再试。":e.message}
+    b.disabled=false}}
+wire("g","谷歌",gemini,["Kore","Charon"]);
+wire("e","ElevenLabs",eleven,["Xb7hH8MSUJpSbSDYk0k2","JBFqnCBsd6RMkjVDRZzb"]);
 
 /* ---- 断点续传：已生成的存在本机浏览器 ---- */
 const db=new Promise((ok,no)=>{const q=indexedDB.open("lao-tts",1);q.onupgradeneeded=()=>q.result.createObjectStore("a");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
