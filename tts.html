@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; connect-src 'self' https://*.tts.speech.microsoft.com wss://*.tts.speech.microsoft.com; form-action 'none'; base-uri 'none'">
+<title>老挝语配音（临时）</title>
+<style>
+:root{--bg:#f5f6f3;--card:#fff;--ink:#1d2a26;--mut:#5d6b66;--line:#d6dcd8;--acc:#0f6b57;--on:#fff;--bad:#a32d22}
+@media(prefers-color-scheme:dark){:root{--bg:#141a18;--card:#1d2522;--ink:#e6ece9;--mut:#9daaa5;--line:#34403b;--acc:#5cc4a8;--on:#10201b;--bad:#ff9a8c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"PingFang SC","Noto Sans SC","Noto Sans Lao",sans-serif}
+main{max-width:600px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 10px}
+p{margin:0 0 10px}.mut{color:var(--mut);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input[type=password],select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button,a.btn{display:block;width:100%;font:inherit;font-weight:600;text-align:center;text-decoration:none;padding:12px;margin-top:14px;border:0;border-radius:8px;background:var(--acc);color:var(--on)}
+button:disabled{opacity:.45}button.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.lo{font-size:19px;line-height:1.8}
+.voice{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.voice label{color:var(--ink);font-size:16px;margin:0 0 8px}
+audio{width:100%}progress{width:100%;height:12px;accent-color:var(--acc)}
+.msg{margin-top:12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}.bad{color:var(--bad)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<h1>老挝语配音</h1>
+<p class="mut">临时页面，用微软 Azure 云端音色。配完就删除。</p>
+
+<section>
+<h2>1. 填 Azure 密钥</h2>
+<p class="mut">密钥只发给微软，不会保存，也不会上传到本网站。刷新页面后要重新填。</p>
+<label for="key">语音服务密钥（KEY 1 或 KEY 2）</label>
+<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label for="region">区域（要和 Azure 资源的一致）</label>
+<select id="region">
+<option value="southeastasia">Southeast Asia 东南亚</option><option value="eastasia">East Asia 东亚</option>
+<option value="japaneast">Japan East</option><option value="koreacentral">Korea Central</option><option value="centralindia">Central India</option><option value="australiaeast">Australia East</option>
+<option value="eastus">East US</option><option value="eastus2">East US 2</option><option value="westus">West US</option><option value="westus2">West US 2</option><option value="westus3">West US 3</option><option value="centralus">Central US</option><option value="southcentralus">South Central US</option>
+<option value="westeurope">West Europe</option><option value="northeurope">North Europe</option><option value="uksouth">UK South</option><option value="francecentral">France Central</option><option value="germanywestcentral">Germany West Central</option><option value="swedencentral">Sweden Central</option>
+</select>
+<label for="tier">定价层</label>
+<select id="tier"><option value="f">免费 F0</option><option value="s">付费 S0</option></select>
+</section>
+
+<section>
+<h2>2. 听样音</h2>
+<p class="lo" lang="lo" id="stext"></p>
+<p class="mut">你好。对不起，我没听懂问题。请慢一点再说一遍。你没有戴头盔，要罚款。</p>
+<label for="rate">语速</label>
+<select id="rate"><option value="0%">正常</option><option value="-15%">稍慢（−15%）</option><option value="-30%">慢（−30%）</option></select>
+<button id="bs">生成两个样音</button>
+<div class="msg" id="ms" role="status"></div>
+<div id="samples" hidden>
+<div class="voice"><label><input type="radio" name="v" value="lo-LA-KeomanyNeural"> 选 Keomany（女声）</label><audio controls id="a0"></audio></div>
+<div class="voice"><label><input type="radio" name="v" value="lo-LA-ChanthavongNeural"> 选 Chanthavong（男声）</label><audio controls id="a1"></audio></div>
+</div>
+</section>
+
+<section>
+<h2>3. 批量配音</h2>
+<p class="mut" id="need">先听样音，选定一个音色后才能开始。</p>
+<button id="bb" disabled>发音准确，开始批量配音</button>
+<button id="bp" class="sec" hidden>暂停</button>
+<div id="pw" hidden style="margin-top:14px"><progress id="pg" value="0" max="1"></progress></div>
+<div class="msg" id="mb" role="status"></div>
+<a class="btn" id="dl" hidden>下载 lao-audio.zip</a>
+<button id="sh" class="sec" hidden>用手机分享菜单保存</button>
+</section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SAMPLE="ສະບາຍດີ. ຂໍໂທດ, ຂ້ອຍບໍ່ເຂົ້າໃຈຄຳຖາມ. ເວົ້າຊ້າໆ ອີກເທື່ອໜຶ່ງແດ່. ເຈົ້າບໍ່ໄດ້ໃສ່ໝວກກັນນ໊ອກ, ຕ້ອງປັບໄໝ.";
+const FMT="audio-24khz-48kbitrate-mono-mp3",VOICES=["lo-LA-KeomanyNeural","lo-LA-ChanthavongNeural"];
+$("stext").textContent=SAMPLE;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const hex=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const xml=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const ssml=(t,v,r)=>`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="lo-LA"><voice name="${v}"><mstts:silence type="Leading-exact" value="60ms"/><mstts:silence type="Tailing-exact" value="120ms"/><prosody rate="${r}">${xml(t)}</prosody></voice></speak>`;
+class E extends Error{constructor(kind,msg,wait){super(msg);this.kind=kind;this.wait=wait}}
+let useWS=false;
+
+async function viaRest(body,key,region){
+  const r=await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`,{method:"POST",headers:{"Ocp-Apim-Subscription-Key":key,"Content-Type":"application/ssml+xml","X-Microsoft-OutputFormat":FMT},body});
+  if(r.status===401||r.status===403)throw new E("auth","密钥或区域不对（"+r.status+"）。请核对区域是否和 Azure 资源一致。");
+  if(r.status===429)throw new E("limit","请求太快或本月免费额度已用完（429）。",Number(r.headers.get("Retry-After"))||20);
+  if(r.status>=500)throw new E("net","微软服务暂时出错（"+r.status+"）。");
+  if(!r.ok)throw new E("bad","微软拒绝了请求（"+r.status+"）。"+(await r.text()).slice(0,200));
+  return new Uint8Array(await r.arrayBuffer());
+}
+function viaWS(body,key,region){
+  return new Promise((ok,no)=>{
+    const id=hex(),parts=[];let done=false,opened=false;
+    const ws=new WebSocket(`wss://${region}.tts.speech.microsoft.com/cognitiveservices/websocket/v1?Ocp-Apim-Subscription-Key=${encodeURIComponent(key)}&X-ConnectionId=${hex()}`);
+    ws.binaryType="arraybuffer";
+    const end=(f,x)=>{if(done)return;done=true;clearTimeout(tm);try{ws.close()}catch(_){}f(x)};
+    const tm=setTimeout(()=>end(no,new E("net","连接微软超时。")),30000);
+    const send=(path,type,b)=>ws.send(`Path: ${path}\r\nX-RequestId: ${id}\r\nX-Timestamp: ${new Date().toISOString()}\r\nContent-Type: ${type}\r\n\r\n${b}`);
+    ws.onopen=()=>{opened=true;
+      send("speech.config","application/json",JSON.stringify({context:{system:{name:"SpeechSDK",version:"1.40.0",build:"JavaScript",lang:"JavaScript"}}}));
+      send("synthesis.context","application/json",JSON.stringify({synthesis:{audio:{metadataOptions:{sentenceBoundaryEnabled:false,wordBoundaryEnabled:false},outputFormat:FMT}}}));
+      send("ssml","application/ssml+xml",body)};
+    ws.onmessage=e=>{
+      if(typeof e.data==="string"){
+        if(/Path:\s*turn\.end/i.test(e.data)){
+          const u=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let o=0;for(const p of parts){u.set(p,o);o+=p.length}end(ok,u)}
+        return}
+      const n=new DataView(e.data).getUint16(0);
+      if(/Path:\s*audio/i.test(new TextDecoder().decode(new Uint8Array(e.data,2,n))))parts.push(new Uint8Array(e.data,2+n))};
+    ws.onclose=e=>end(no,e.code===1007||e.code===1008?new E("auth","微软拒绝了请求："+(e.reason||e.code)):new E(opened?"net":"conn",opened?"连接中断（"+e.code+"）。"+e.reason:"连不上微软接口。请核对密钥和区域，再检查手机网络。"));
+  });
+}
+async function synth(text,voice,rate){
+  const key=$("key").value.trim(),region=$("region").value;
+  if(!key)throw new E("auth","请先填密钥。");
+  const body=ssml(text,voice,rate);let u;
+  if(!useWS){
+    try{u=await viaRest(body,key,region)}
+    catch(e){if(e instanceof E)throw e;                 // 浏览器层面被拦：改用微软网页 SDK 所用的 WebSocket 通道
+      u=await viaWS(body,key,region);useWS=true}
+  }else u=await viaWS(body,key,region);
+  if(u.length<300)throw new E("empty","微软返回了空录音。");
+  return u;
+}
+
+/* ---- 样音 ---- */
+let busy=false;const urls=[];
+function lockBatch(){document.querySelectorAll("[name=v]").forEach(r=>r.checked=false);$("samples").hidden=true;$("bb").disabled=true}
+$("rate").onchange=()=>{if(!busy)lockBatch()};
+$("bs").onclick=async()=>{
+  if(busy)return;busy=true;$("bs").disabled=true;lockBatch();$("ms").className="msg";$("ms").textContent="正在生成…";
+  try{
+    for(let i=0;i<2;i++){const u=await synth(SAMPLE,VOICES[i],$("rate").value);
+      if(urls[i])URL.revokeObjectURL(urls[i]);
+      $("a"+i).src=urls[i]=URL.createObjectURL(new Blob([u],{type:"audio/mpeg"}))}
+    $("samples").hidden=false;$("ms").textContent="好了，点播放听一听。觉得不准就先不要批量，把问题告诉 Claude。";
+  }catch(e){$("ms").className="msg bad";$("ms").textContent=e.message}
+  busy=false;$("bs").disabled=false};
+document.querySelectorAll("[name=v]").forEach(r=>r.onchange=()=>{$("bb").disabled=busy});
+
+/* ---- 断点续传：已生成的存在本机浏览器 ---- */
+const db=new Promise((ok,no)=>{const q=indexedDB.open("lao-tts",1);q.onupgradeneeded=()=>q.result.createObjectStore("a");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+db.catch(()=>{});
+const mem=new Map();
+async function load(k){if(mem.has(k))return mem.get(k);try{const d=await db;return await new Promise((ok,no)=>{const q=d.transaction("a").objectStore("a").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}catch(_){}}
+async function save(k,v){mem.set(k,v);try{const d=await db;await new Promise((ok,no)=>{const t=d.transaction("a","readwrite");t.objectStore("a").put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})}catch(_){}}
+async function texts(){
+  const r=await fetch("index.html",{cache:"no-store"});if(!r.ok)throw new E("net","读不到点读本页面。");
+  const s=await r.text(),i=s.indexOf("const AUDIO="),j=s.indexOf("};",i);
+  if(i<0||j<0)throw new E("bad","点读本里没找到录音表。");
+  return Object.keys(JSON.parse(s.slice(i+12,j+1)))}
+
+let stop=false,lock=null,zipFile=null;
+const wake=async()=>{try{lock=await navigator.wakeLock.request("screen")}catch(_){}};
+document.addEventListener("visibilitychange",()=>{if(busy&&!document.hidden)wake()});
+$("bp").onclick=()=>{stop=true;$("bp").disabled=true};
+$("bb").onclick=async()=>{
+  const sel=document.querySelector("[name=v]:checked");if(busy||!sel)return;
+  const voice=sel.value,rate=$("rate").value,gap=$("tier").value==="f"?3200:350;
+  busy=true;stop=false;$("mb").className="msg";$("dl").hidden=$("sh").hidden=true;
+  const lk=[$("bb"),$("bs"),$("rate"),...document.querySelectorAll("[name=v]")];lk.forEach(x=>x.disabled=true);
+  $("bp").hidden=false;$("bp").disabled=false;$("pw").hidden=false;wake();
+  const out={},bad=[];
+  try{
+    $("mb").textContent="读取课文…";
+    const T=await texts();$("pg").max=T.length;let n=0;
+    for(const t of T){
+      if(stop)break;
+      const k=[voice,rate,t].join("|");let u=await load(k);
+      if(!u){
+        for(let tries=0;!u;){
+          const t0=Date.now();
+          try{u=await synth(t,voice,rate)}
+          catch(e){
+            if(e.kind==="auth"||e.kind==="bad"||e.kind==="conn")throw e;
+            if(++tries>=6){if(e.kind==="empty"){bad.push(t);break}throw e}
+            const w=e.kind==="limit"?e.wait:3*tries;
+            $("mb").textContent=e.message+" "+w+" 秒后自动重试…";await sleep(w*1000);continue}
+          await save(k,u);await sleep(Math.max(0,gap-(Date.now()-t0)));
+        }
+      }
+      if(u)out[t]=u;
+      $("pg").value=++n;
+      const left=Math.ceil((T.length-n)*gap/60000);
+      $("mb").textContent=`${n} / ${T.length}，大约还要 ${left} 分钟。请保持屏幕亮着、停在本页。`;
+    }
+    if(stop)$("mb").textContent=`已暂停在 ${n} / ${T.length}。再点开始会接着做，不会重复生成。`;
+    else{
+      await pack({voice,rate,format:FMT,failed:bad},out);
+      $("mb").textContent=`完成：${Object.keys(out).length} / ${T.length} 条，文件 ${(zipFile.size/1048576).toFixed(1)} MB。下载后发给 Claude。`+(bad.length?`\n没成功的 ${bad.length} 条：${bad.join("、")}`:"");
+    }
+  }catch(e){$("mb").className="msg bad";$("mb").textContent=(e.message||"出错了")+"\n已生成的不会丢，解决后再点开始即可继续。"}
+  busy=false;lk.forEach(x=>x.disabled=false);$("bp").hidden=true;try{lock&&lock.release()}catch(_){}
+};
+/* ---- 打包（不压缩 zip） ---- */
+const CT=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
+const crc=u=>{let c=~0;for(let i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return~c>>>0};
+async function pack(meta,out){
+  const files=[],list=[];let i=0;
+  for(const t in out){const name=String(i++).padStart(4,"0")+".mp3";list.push([name,t]);files.push([name,out[t]])}
+  files.unshift(["index.json",new TextEncoder().encode(JSON.stringify({...meta,files:list}))]);
+  const parts=[],cen=[];let off=0,csz=0;
+  for(const [name,u] of files){
+    const nb=new TextEncoder().encode(name),c=crc(u);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,33,true);h.setUint32(14,c,true);h.setUint32(18,u.length,true);h.setUint32(22,u.length,true);h.setUint16(26,nb.length,true);
+    const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(14,33,true);d.setUint32(16,c,true);d.setUint32(20,u.length,true);d.setUint32(24,u.length,true);d.setUint16(28,nb.length,true);d.setUint32(42,off,true);
+    parts.push(h.buffer,nb,u);cen.push(d.buffer,nb);off+=30+nb.length+u.length;csz+=46+nb.length}
+  const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,csz,true);z.setUint32(16,off,true);
+  zipFile=new File([...parts,...cen,z.buffer],"lao-audio.zip",{type:"application/zip"});
+  const a=$("dl");if(a.href)URL.revokeObjectURL(a.href);a.href=URL.createObjectURL(zipFile);a.download=zipFile.name;a.hidden=false;
+  $("sh").hidden=!(navigator.canShare&&navigator.canShare({files:[zipFile]}));
+}
+$("sh").onclick=()=>navigator.share({files:[zipFile]}).catch(()=>{});
+</script>
+</body></html>
