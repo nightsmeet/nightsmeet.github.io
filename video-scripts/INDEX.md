@@ -2,7 +2,7 @@
 
 状态：待写 / 已交付 / 已确认 / 不做。编号按交付先后排，博客序号按博客目录排。
 
-进度：已确认 21 集，已交付待确认 30 集（博客第 12 篇拆成托莱多、马德里王宫两集，第 35 篇拆成五渔村、比萨两集）。
+进度：已确认 21 集，已交付待确认 40 集（博客第 12 篇拆成托莱多、马德里王宫两集，第 35 篇拆成五渔村、比萨两集）。
 
 ## 已完成脚本
 
@@ -59,6 +59,16 @@
 | [49](49-paris-orsay.md) | 43 | [巴黎圣母院和奥赛博物馆](https://nightsmeet.github.io/blog/posts/2015-10-22-02vvly.html) | 已交付 | 凡高的自画像，挂在一座火车站里。 | 阴天鸽灰 #9AA0A6，配向阳黄 | 塞纳河；塞纳河和圣母院 | 无 | 凡高《自画像》，“他住在火车站里” |
 | [50](50-paris-orangerie-invalides.md) | 44 | [巴黎橘园和荣军院](https://nightsmeet.github.io/blog/posts/2015-10-23-02vvw1.html) | 已交付 | 一个七十多岁的老头，把自家的池塘，画满了两间屋子。 | 睡莲蓝紫 #5B6FA8，配铠甲铁黑 | 天亮前的塞纳河；日出的云 | 无 | 《睡莲》长卷，“他画了一池水” |
 | [51](51-eiffel-tower.md) | 45 | [埃菲尔铁塔](https://nightsmeet.github.io/blog/posts/2015-10-27-02vvw7.html) | 已交付 | 这座塔，本来只打算站二十年。 | 铁塔褐 #7A6248，配夜空靛蓝 | 公园的树荫；铁塔和天空 | 1888 年盖到一半的铁塔 | 铁塔仰拍，“它本来该拆了” |
+| [52](52-avignon-arles-train.md) | 46 | [阿维尼翁到阿尔勒](https://nightsmeet.github.io/blog/posts/2015-10-27-02vwae.html) | 已交付 | 一台机器，全是法文，离火车开，没几分钟了。 | 售票机蓝 #2E4A8C，配烈日土黄 | 城门和天空；阿尔勒的红屋顶和河 | 无 | 售票机，“全是法文，车要开了” |
+| [53](53-arles-arena.md) | 47 | [阿尔勒竞技场](https://nightsmeet.github.io/blog/posts/2015-10-28-02vwaf.html) | 已交付 | 这座竞技场里，住过两百多户人家。 | 晒白的石灰色 #DCCFB4，配天空深蓝 | 红屋顶和罗纳河；石墙上的紫花 | 中世纪竞技场里的小城 | 拱廊，“里面住过两百户” |
+| [54](54-gordes-sault.md) | 50 | [石头城和索村薰衣草](https://nightsmeet.github.io/blog/posts/2015-11-02-02vwi9.html) | 已交付 | 导游说，今年收割得早，看不到花了。 | 薰衣草紫 #7A5CA8，配石墙灰白 | 薰衣草田；薰衣草 | 无 | 薰衣草田，“导游说看不到了” |
+| [55](55-avignon-palace.md) | 51 | [阿维尼翁教皇宫](https://nightsmeet.github.io/blog/posts/2015-11-03-02vwl9.html) | 已交付 | 这间屋子的地板，掀开来，底下是空的。 | 晨光石黄 #C9A66B，配阴影墨褐 | 剧院广场；后花园远望 | 十四世纪的地下金库 | 宫墙，“地板底下是金库” |
+| [56](56-avignon-bridge-marseille.md) | 52 | [阿维尼翁断桥和马赛](https://nightsmeet.github.io/blog/posts/2015-11-04-02vwla.html) | 已交付 | 这座桥，走到河当中，就没了。 | 河水绿 #3F7F78，配地中海蓝 | 树荫里望断桥；俯瞰港口 | 无 | 从桥上望断口，“走到这儿就没了” |
+| [57](57-marseille-soup.md) | 53 | [马赛鱼汤](https://nightsmeet.github.io/blog/posts/2015-11-05-02vwl8.html) | 已交付 | 马赛最有名的这道汤，当年，是拿卖不掉的鱼煮的。 | 鱼汤橙 #D9822B，配老港靛蓝 | 黄昏的桅杆；老港的倒影 | 无 | 橙色的鱼汤，“原来是剩鱼煮的” |
+| [58](58-monaco.md) | 54 | [摩纳哥](https://nightsmeet.github.io/blog/posts/2015-11-06-02vx6h.html) | 已交付 | 这个国家的火车站，藏在山肚子里。 | 奶黄 #F0DDB0，配海湾蓝 | 广场上的鸽子；海边的小路和花 | 无 | 海鸥，“它专抢别人的” |
+| [59](59-cannes.md) | 56 | [戛纳](https://nightsmeet.github.io/blog/posts/2015-11-10-02vxme.html) | 已交付 | 戛纳的红地毯，大清早，一个人也没有。 | 清晨沙滩米 #D8C3A0，配一点地毯红 | 清晨的海滩；海湾和游艇 | 无 | 空沙滩，“红地毯上没有人” |
+| [60](60-grasse.md) | 57 | [格拉斯香水小镇](https://nightsmeet.github.io/blog/posts/2015-11-11-02vxmf.html) | 已交付 | 世界香水之都，当年，是个臭烘烘的地方。 | 琥珀金 #D39B3A，配花瓣紫 | 黑金色的小香水瓶；车站边的野花 | 十六世纪的皮革作坊 | 黑金色香水瓶，“它是被臭味逼出来的” |
+| [61](61-saint-paul-de-vence.md) | 58 | [圣保罗德旺斯](https://nightsmeet.github.io/blog/posts/2015-11-13-02vxmd.html) | 已交付 | 这儿的店主，好像不太想把东西卖给你。 | 藤叶绿 #6F8F3A，配三角梅玫红 | 开满花的屋角；墙边的泉水 | 无 | 爬满藤的房子，“这儿的人不着急” |
 
 ## 其余各篇（按博客顺序）
 
@@ -67,16 +77,6 @@
 | 1 | [欧游札记之火舞西班牙（Day1广州—巴塞罗那）](https://nightsmeet.github.io/blog/posts/2020-02-05-02yp41.html) | 不做 | **不建议**：全是飞行、接机、入住，没有景点；只有 1 张照片（圣家堂，第 3 篇会讲） |
 | 11 | [欧游札记之火舞西班牙（Day11马德里——丽池公园）](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp55.html) | 不做 | **不建议**：只有 3 张照片，原文也只是傍晚闲逛，连是否是丽池公园都不确定 |
 | 27 | [欧游札记之意大利朝圣(DAY1米兰)](https://nightsmeet.github.io/blog/posts/2017-06-01-02wzgb.html) | 不做 | **不建议**：只有 2 张照片，内容是抵达和入住；米兰在第 31 篇有完整的一天 |
-| 46 | [欧游札记之徜徉法兰西(DAY4.1阿维尼翁-阿尔勒)](https://nightsmeet.github.io/blog/posts/2015-10-27-02vwae.html) | 待写 | 可做，素材偏少：只有 4 张照片，故事性不错（车站全法文售票机），需反复用图 |
-| 47 | [欧游札记之徜徉法兰西(DAY4.2古罗马的阿尔勒)](https://nightsmeet.github.io/blog/posts/2015-10-28-02vwaf.html) | 待写 | 可做 |
-| 50 | [欧游札记之徜徉法兰西(DAY5.2 石头小镇-索村-阿维尼翁)](https://nightsmeet.github.io/blog/posts/2015-11-02-02vwi9.html) | 待写 | 可做 |
-| 51 | [欧游札记之徜徉法兰西(DAY6.1阿维尼翁教皇宫)](https://nightsmeet.github.io/blog/posts/2015-11-03-02vwl9.html) | 待写 | 可做 |
-| 52 | [欧游札记之徜徉法兰西(DAY6.2阿维尼翁圣贝内泽桥-马赛圣母守望院)](https://nightsmeet.github.io/blog/posts/2015-11-04-02vwla.html) | 待写 | 可做 |
-| 53 | [欧游札记之徜徉法兰西(DAY6.3马赛圣维克多修道院-马赛鱼汤)](https://nightsmeet.github.io/blog/posts/2015-11-05-02vwl8.html) | 待写 | 可做 |
-| 54 | [欧游札记之徜徉法兰西(DAY7.1尼斯-摩纳哥)](https://nightsmeet.github.io/blog/posts/2015-11-06-02vx6h.html) | 待写 | 可做 |
-| 56 | [欧游札记之徜徉法兰西(DAY8.1戛纳)](https://nightsmeet.github.io/blog/posts/2015-11-10-02vxme.html) | 待写 | 可做，素材偏少：8 张照片，偏少 |
-| 57 | [欧游札记之徜徉法兰西(DAY8.2格拉斯香水小镇)](https://nightsmeet.github.io/blog/posts/2015-11-11-02vxmf.html) | 待写 | 可做 |
-| 58 | [欧游札记之徜徉法兰西(DAY8.3圣保罗小镇)](https://nightsmeet.github.io/blog/posts/2015-11-13-02vxmd.html) | 待写 | 可做 |
 | 60 | [欧游札记之徜徉法兰西(DAY10.1阿讷西小岛宫)](https://nightsmeet.github.io/blog/posts/2015-11-18-02vyk7.html) | 待写 | 可做 |
 | 61 | [欧游札记之徜徉法兰西(DAY10.2阿讷西城堡)](https://nightsmeet.github.io/blog/posts/2015-11-19-02vyk9.html) | 待写 | 可做 |
 | 63 | [欧游札记之徜徉法兰西(DAY11.1巴黎巴士底广场-圣母院)](https://nightsmeet.github.io/blog/posts/2015-11-23-02vyrl.html) | 待写 | 可做 |
