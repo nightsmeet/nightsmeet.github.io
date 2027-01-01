@@ -2,7 +2,7 @@
 
 状态：待写 / 已交付 / 已确认 / 不做。编号按交付先后排，博客序号按博客目录排。
 
-进度：已确认 10 集（第 1 批）（博客第 12 篇拆成托莱多、马德里王宫两集）。
+进度：已确认 10 集，已交付待确认 10 集（博客第 12 篇拆成托莱多、马德里王宫两集）。
 
 ## 已完成脚本
 
@@ -18,6 +18,16 @@
 | [08](08-civita-di-bagnoregio.md) | 39 | [意大利白露里治奥（天空之城）](https://nightsmeet.github.io/blog/posts/2017-06-22-02x01w.html) | 已确认 | 有一座城，正在一点一点往下掉。 | 干草黄 #C9A86A，配绣球粉 | 山谷中的小城远景；门前的粉色花 | 无 | 长桥尽头的小城，“它正在往下掉” |
 | [09](09-eze.md) | 55 | [法国埃兹小镇](https://nightsmeet.github.io/blog/posts/2015-11-09-02vx6i.html) | 已确认 | 一座被毁掉的城堡，能拿来干什么？ | 三角梅紫 #A8326E，配地中海蓝 | 俯瞰地中海；石缝里的泉水 | 1706 年城堡被毁 | 俯瞰地中海，“废墟上，种满仙人掌” |
 | [10](10-cordoba-mezquita.md) | 10 | [科尔多瓦大清真寺](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp54.html) | 已确认 | 一间屋子里，站着八百多根柱子，你数得过来吗？ | 朱砂红 #A63A2B 与象牙白相间的条纹 | 地面彩色光斑；古罗马桥 | 无 | 石柱森林，“856根柱子” |
+| [11](11-segovia.md) | 13 | [塞哥维亚](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp57.html) | 已交付 | 两万多块石头，没抹一点水泥，站了快两千年，你信吗？ | 花岗岩灰金 #B8A07A，配天空蓝 | 城堡前远眺田野；火车站外的原野 | 无 | 仰拍双层桥身，“没抹一点水泥” |
+| [12](12-seville.md) | 6 | [塞维利亚](https://nightsmeet.github.io/blog/posts/2020-02-06-02yp4t.html) | 已交付 | 四个国王，抬着一口棺材，里头躺着谁？ | 瓷砖钴蓝 #1F4E9E，配砖红 | 地下水池；广场水面 | 无 | 四王抬棺铜像，适当提亮，裁去游客，“四个国王抬着他” |
+| [13](13-prague.md) | 16 | [布拉格](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm11.html) | 已交付 | 布拉格的河，是黑的。 | 墨绿近黑 #1F3B34，配旧铜金 | 河上的小船；傍晚的游船 | 1916 年冬夜的黄金巷小屋 | 伏尔塔瓦河和城堡，“这条河，是黑的” |
+| [14](14-kutna-hora.md) | 17 | [库特纳霍拉人骨教堂](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm4o.html) | 已交付 | 这盏吊灯，用遍了人身上的每一种骨头。 | 骨白 #D8CDB4，配雨天青灰 | 雨后的小镇街灯和花篮；远望小镇 | 无 | 人骨吊灯远景，“这盏灯，不是铁做的” |
+| [15](15-lucerne.md) | 28 | [瑞士卢塞恩](https://nightsmeet.github.io/blog/posts/2017-06-02-02wzgc.html) | 已交付 | 这座城里，有一口钟，可以比别人早响一分钟。 | 湖水青 #3E8E9E，配木桥深棕 | 湖边的花；夜色里的街灯 | 无 | 卡佩尔木桥和水塔，“它能早响一分钟” |
+| [16](16-venice.md) | 33 | [威尼斯](https://nightsmeet.github.io/blog/posts/2017-06-07-02wzmf.html) | 已交付 | “全是些灰不拉几的破房子。” | 赭红 #B5482F，配潟湖绿 | 俯瞰大运河；窄窄的水巷 | 无 | 运河边的贡多拉和红房子，“我们错怪了它” |
+| [17](17-cinque-terre.md) | 35 | [意大利五渔村](https://nightsmeet.github.io/blog/posts/2017-06-15-02wzx2.html) | 已交付 | 一个意大利人问我：你们中国，有这么美的海吗？ | 利古里亚深蓝 #1E5AA8，配柠檬黄 | 清澈的浅滩；海上的白船 | 无 | 马纳罗拉全景，“你们中国有这么美的海吗？” |
+| [18](18-versailles.md) | 41 | [凡尔赛宫](https://nightsmeet.github.io/blog/posts/2015-10-20-02vvhs.html) | 已交付 | 国王走到哪儿，喷泉就开到哪儿。 | 太阳金 #D9A520，配树墙绿 | 喷泉；水池边的铜像 | 17 世纪园丁吹哨开喷泉 | 阿波罗喷泉和宫殿，“国王来了，快开水！” |
+| [19](19-lyon.md) | 59 | [法国里昂](https://nightsmeet.github.io/blog/posts/2015-11-17-02vyhh.html) | 已交付 | 这条街上，店是假的，窗是假的，连门口站着的人，也是假的。 | 暗橙 #D2691E，配夜色深棕 | 教堂里的许愿烛；索恩河和红色吊桥 | 19 世纪丝绸工人穿过通道 | 壁画里的街景，“这里没有一个真人” |
+| [20](20-bibury-oxford.md) | 69 | [英国比伯里和牛津](https://nightsmeet.github.io/blog/posts/2015-10-14-02vuz4.html) | 已交付 | 英国人把一个村子，印进了护照里。 | 薰衣草紫 #7D6BB0，配蜂蜜石色 | 石桥和水草；两只天鹅 | 无 | 石头老屋，“印在护照里的村子” |
 
 ## 其余各篇（按博客顺序）
 
@@ -27,15 +37,11 @@
 | 2 | [欧游札记之火舞西班牙(Day2奎尔公园—圣保罗医院—巴特略之家—加泰罗尼亚音乐厅—毕加索博物馆）](https://nightsmeet.github.io/blog/posts/2020-02-05-02yp42.html) | 待写 | 可做：毕加索作品仍受版权保护，画作特写尽量不用 |
 | 4 | [欧游札记之火舞西班牙(Day4巴塞罗那—蒙特惠奇城堡—巴塞罗那历史博物馆—诺坎普球场)](https://nightsmeet.github.io/blog/posts/2020-02-06-02yp4r.html) | 待写 | 可做 |
 | 5 | [欧游札记之火舞西班牙(Day5塞维利亚—闲逛)](https://nightsmeet.github.io/blog/posts/2020-02-06-02yp4s.html) | 待写 | 可做，素材偏少：8 张照片，偏少 |
-| 6 | [欧游札记之火舞西班牙(Day6塞维利亚—黄金塔—塞维利亚王宫—主教堂—弗拉明戈博物馆—西班牙广场）](https://nightsmeet.github.io/blog/posts/2020-02-06-02yp4t.html) | 待写 | 可做 |
 | 7 | [欧游札记之火舞西班牙（Day7塞维利亚—西印度群岛综合档案馆—都市阳伞）](https://nightsmeet.github.io/blog/posts/2020-02-07-02yp4v.html) | 待写 | 可做，素材偏少：8 张照片，偏少，但都市阳伞和铸铁财宝箱有看点 |
 | 8 | [欧游札记之火舞西班牙（Day8格拉纳达—格拉纳达大教堂及王室礼拜堂—阿尔拜辛老城区）](https://nightsmeet.github.io/blog/posts/2020-02-07-02yp4w.html) | 待写 | 可做 |
 | 11 | [欧游札记之火舞西班牙（Day11马德里——丽池公园）](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp55.html) | 不做 | **不建议**：只有 3 张照片，原文也只是傍晚闲逛，连是否是丽池公园都不确定 |
-| 13 | [欧游札记之火舞西班牙（Day13马德里——塞哥维亚）](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp57.html) | 待写 | 可做 |
 | 14 | [欧游札记之火舞西班牙（Day14-15马德里——普拉多博物馆——马约尔广场——太阳门广场）](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp58.html) | 待写 | 可做，素材偏少：主角是普拉多博物馆，但馆内不许拍照，7 张照片都是广场和街头；可改以马约尔广场、熊抱树为主 |
 | 15 | [欧游札记之哈布斯堡荣光(Day1广州—慕尼黑—布拉格)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm0m.html) | 待写 | 可做，素材偏少：基本是大巴路途，只有 4 张照片；适合做成半分钟左右的引子，撑不满两分钟 |
-| 16 | [欧游札记之哈布斯堡荣光(Day2布拉格—旧城区—城堡区)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm11.html) | 待写 | 可做 |
-| 17 | [欧游札记之哈布斯堡荣光(Day3库特纳霍拉—人骨教堂)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm4o.html) | 待写 | 可做 |
 | 18 | [欧游札记之哈布斯堡荣光(Day4布拉格—犹太区—高堡区—CK小镇)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm4s.html) | 待写 | 可做 |
 | 20 | [欧游札记之哈布斯堡荣光(Day6维也纳—维也纳大学—霍夫堡—市政厅)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm52.html) | 待写 | 可做 |
 | 21 | [欧游札记之哈布斯堡荣光(Day7维也纳—美泉宫)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm54.html) | 待写 | 可做，素材偏少：7 张照片，偏少；美泉宫本身值得做 |
@@ -44,19 +50,15 @@
 | 24 | [欧游札记之哈布斯堡荣光(Day10维也纳—萨尔茨堡)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm5d.html) | 待写 | 可做 |
 | 25 | [欧游札记之哈布斯堡荣光(Day11萨尔茨堡—慕尼黑)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm5f.html) | 待写 | 可做 |
 | 27 | [欧游札记之意大利朝圣(DAY1米兰)](https://nightsmeet.github.io/blog/posts/2017-06-01-02wzgb.html) | 不做 | **不建议**：只有 2 张照片，内容是抵达和入住；米兰在第 31 篇有完整的一天 |
-| 28 | [欧游札记之意大利朝圣(DAY2瑞士卢塞恩)](https://nightsmeet.github.io/blog/posts/2017-06-02-02wzgc.html) | 待写 | 可做 |
 | 29 | [欧游札记之意大利朝圣(DAY3瑞士交通博物馆)](https://nightsmeet.github.io/blog/posts/2017-06-03-02wzii.html) | 待写 | 可做，素材偏少：9 张照片，偏少 |
 | 30 | [欧游札记之意大利朝圣(Day4瑞吉山)](https://nightsmeet.github.io/blog/posts/2017-06-04-02wzij.html) | 待写 | 可做，素材偏少：10 张照片，偏少 |
 | 31 | [欧游札记之意大利朝圣(Day5米兰)](https://nightsmeet.github.io/blog/posts/2017-06-05-02wzik.html) | 待写 | 可做 |
 | 32 | [欧游札记之意大利朝圣(Day6维罗纳&威尼斯)](https://nightsmeet.github.io/blog/posts/2017-06-05-02wzl3.html) | 待写 | 可做 |
-| 33 | [欧游札记之意大利朝圣(Day7威尼斯)](https://nightsmeet.github.io/blog/posts/2017-06-07-02wzmf.html) | 待写 | 可做 |
 | 34 | [欧游札记之意大利朝圣(Day8佛罗伦萨)](https://nightsmeet.github.io/blog/posts/2017-06-08-02wzoq.html) | 待写 | 可做 |
-| 35 | [欧游札记之意大利朝圣(Day9比萨&五渔村)](https://nightsmeet.github.io/blog/posts/2017-06-15-02wzx2.html) | 待写 | 可做 |
 | 36 | [欧游札记之意大利朝圣(Day10圣吉米尼亚诺)](https://nightsmeet.github.io/blog/posts/2017-06-17-02wzz2.html) | 待写 | 可做 |
 | 37 | [欧游札记之意大利朝圣(Day11佛罗伦萨&罗马)](https://nightsmeet.github.io/blog/posts/2017-06-19-02wzz4.html) | 待写 | 可做 |
 | 38 | [欧游札记之意大利朝圣(Day12梵蒂冈)](https://nightsmeet.github.io/blog/posts/2017-06-21-02x01v.html) | 待写 | 可做 |
 | 40 | [欧游札记之意大利朝圣(Day14罗马-尾声)](https://nightsmeet.github.io/blog/posts/2017-06-23-02x020.html) | 待写 | 可做 |
-| 41 | [欧游札记之徜徉法兰西(Day1巴黎凡尔赛宫&后花园)](https://nightsmeet.github.io/blog/posts/2015-10-20-02vvhs.html) | 待写 | 可做 |
 | 42 | [欧游札记之徜徉法兰西(DAY2.1卢浮宫)](https://nightsmeet.github.io/blog/posts/2015-10-21-02vvlx.html) | 待写 | 可做 |
 | 43 | [欧游札记之徜徉法兰西(DAY2.2圣母院-奥赛博物馆-罗丹美术馆)](https://nightsmeet.github.io/blog/posts/2015-10-22-02vvly.html) | 待写 | 可做 |
 | 44 | [欧游札记之徜徉法兰西(DAY3.1橘园美术馆-荣军院-蓬皮杜艺术中心)](https://nightsmeet.github.io/blog/posts/2015-10-23-02vvw1.html) | 待写 | 可做：蓬皮杜馆藏多为现代艺术，画作特写尽量不用 |
@@ -72,7 +74,6 @@
 | 56 | [欧游札记之徜徉法兰西(DAY8.1戛纳)](https://nightsmeet.github.io/blog/posts/2015-11-10-02vxme.html) | 待写 | 可做，素材偏少：8 张照片，偏少 |
 | 57 | [欧游札记之徜徉法兰西(DAY8.2格拉斯香水小镇)](https://nightsmeet.github.io/blog/posts/2015-11-11-02vxmf.html) | 待写 | 可做 |
 | 58 | [欧游札记之徜徉法兰西(DAY8.3圣保罗小镇)](https://nightsmeet.github.io/blog/posts/2015-11-13-02vxmd.html) | 待写 | 可做 |
-| 59 | [欧游札记之徜徉法兰西(DAY9里昂老城-富维耶圣母堂-秘密通道-透视壁画)](https://nightsmeet.github.io/blog/posts/2015-11-17-02vyhh.html) | 待写 | 可做 |
 | 60 | [欧游札记之徜徉法兰西(DAY10.1阿讷西小岛宫)](https://nightsmeet.github.io/blog/posts/2015-11-18-02vyk7.html) | 待写 | 可做 |
 | 61 | [欧游札记之徜徉法兰西(DAY10.2阿讷西城堡)](https://nightsmeet.github.io/blog/posts/2015-11-19-02vyk9.html) | 待写 | 可做 |
 | 62 | [欧游札记之徜徉法兰西(DAY10.3阿讷西湖)](https://nightsmeet.github.io/blog/posts/2015-11-20-02vyk6.html) | 待写 | 可做 |
@@ -82,7 +83,6 @@
 | 66 | [欧游札记之英国大学路(第一日 爱丁堡一瞥)](https://nightsmeet.github.io/blog/posts/2015-10-11-02vurk.html) | 待写 | 可做，素材偏少：6 张照片，其中 1 张尺寸很小 |
 | 67 | [欧游札记之英国大学路(第二日格拉斯哥大学&温德米尔湖)](https://nightsmeet.github.io/blog/posts/2015-10-12-02vuun.html) | 待写 | 可做 |
 | 68 | [欧游札记之英国大学路(第三日 曼联主场&伯明翰大学)](https://nightsmeet.github.io/blog/posts/2015-10-13-02vuwr.html) | 待写 | 可做 |
-| 69 | [欧游札记之英国大学路(第四日 Bisburry乡村小路&牛津大学)](https://nightsmeet.github.io/blog/posts/2015-10-14-02vuz4.html) | 待写 | 可做 |
 | 70 | [欧游札记之英国大学路(第五日 剑桥大学&大英博物馆)](https://nightsmeet.github.io/blog/posts/2015-10-15-02vv35.html) | 待写 | 可做 |
 | 71 | [欧游札记之英国大学路(第六日 大笨钟&白金汉宫)](https://nightsmeet.github.io/blog/posts/2015-10-16-02vv37.html) | 待写 | 可做 |
 | 72 | [欧游札记之英国大学路(第七日 伦敦塔&温莎古堡)](https://nightsmeet.github.io/blog/posts/2015-10-17-02vv3a.html) | 待写 | 可做 |
