@@ -2,7 +2,7 @@
 
 状态：待写 / 已交付 / 已确认 / 不做。编号按交付先后排，博客序号按博客目录排。
 
-进度：已确认 21 集，已交付待确认 10 集（博客第 12 篇拆成托莱多、马德里王宫两集，第 35 篇拆成五渔村、比萨两集）。
+进度：已确认 21 集，已交付待确认 20 集（博客第 12 篇拆成托莱多、马德里王宫两集，第 35 篇拆成五渔村、比萨两集）。
 
 ## 已完成脚本
 
@@ -39,23 +39,23 @@
 | [29](29-annecy-lake.md) | 62 | [阿讷西湖](https://nightsmeet.github.io/blog/posts/2015-11-20-02vyk6.html) | 已交付 | 这片湖，以前是接脏水的。 | 湖绿 #1F8A83，配帆布橙 | 湖边水色；三角帆船 | 无 | 三角帆船，“它以前接脏水” |
 | [30](30-cambridge-british-museum.md) | 70 | [剑桥和大英博物馆](https://nightsmeet.github.io/blog/posts/2015-10-15-02vv35.html) | 已交付 | 半夜里，一群学生，把一辆汽车搬上了房顶。 | 学院石灰黄 #CDB582，配草坪绿 | 学院的木桥和花；大英博物馆正门 | 1958 年屋脊上的汽车 | 国王学院的尖塔，“谁把车搬上了房顶” |
 | [31](31-fontaine-de-vaucluse.md) | 49 | [泉水小镇和塞农克修道院](https://nightsmeet.github.io/blog/posts/2015-10-30-02vwi8.html) | 已交付 | 有一眼泉水，几百年里，没人知道它有多深。 | 薰衣草紫 #6F5AA8，配溪水绿 | 清澈的溪水；薰衣草花丛 | 1946 年潜水探泉 | 薰衣草花丛，“这眼泉深不见底” |
+| [32](32-barcelona-montjuic.md) | 4 | [巴塞罗那蒙特惠奇山](https://nightsmeet.github.io/blog/posts/2020-02-06-02yp4r.html) | 已交付 | 在巴塞罗那，我看了两间没人做饭的厨房。 | 地中海浅蓝 #6FA8C9，配藤绿 | 山顶望全城；缆车上望老港 | 无 | 七八十年代的厨房，“没人做饭的厨房” |
+| [33](33-seville-heat.md) | 5 | [塞维利亚闲逛](https://nightsmeet.github.io/blog/posts/2020-02-06-02yp4s.html) | 已交付 | 四十多度，身上一滴汗都没有。 | 热浪土黄 #D9A441，配王宫朱红 | 大教堂和天空；街道上的遮阳布 | 无 | 街道上的遮阳布，“给整条街撑把伞” |
+| [34](34-seville-mushrooms.md) | 7 | [塞维利亚都市阳伞和档案馆](https://nightsmeet.github.io/blog/posts/2020-02-07-02yp4v.html) | 已交付 | 一把锁，几十个铁件一起动，才打得开。 | 木格米白 #E3D3B0，配铸铁黑 | 都市阳伞；伞下仰拍 | 无 | 伞下仰拍，“这把伞不遮阳” |
+| [35](35-granada-albaicin.md) | 8 | [格拉纳达阿尔拜辛](https://nightsmeet.github.io/blog/posts/2020-02-07-02yp4w.html) | 已交付 | 这条街上的人家，不把盘子收在柜子里，挂在墙上。 | 石灰白 #F4F1EA，配陶盘蓝绿 | 绿荫小院；山脚的小溪 | 无 | 挂瓷盘的白墙，“盘子挂在墙上” |
+| [36](36-madrid-bear.md) | 14 | [马德里太阳门和马约尔广场](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp58.html) | 已交付 | 一座首都的标志，为什么是一头熊，扒着一棵树？ | 广场赭红 #A8442F，配天蓝 | 街上的遮阳布；马约尔广场的天空 | 无 | 熊抱树铜像，裁去游客，“首都的标志是头熊” |
+| [37](37-munich-to-prague.md) | 15 | [慕尼黑到布拉格](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm0m.html) | 已交付 | 到了一座陌生的城市，没人接待，只有一个信封。 | 雨后铁灰蓝 #5A6B7B，配车灯黄 | 街头大楼和天空；教堂和树影 | 无 | 慕尼黑街头，“只有一个信封” |
+| [38](38-prague-josefov.md) | 18 | [布拉格犹太区和高堡](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm4s.html) | 已交付 | 这面墙上，一个字一个字，写的全是人名。 | 墨灰 #3A3D40，后半转葡萄藤绿 | 城墙上望河；城墙边的绿藤 | 无 | 高堡城墙上望河，“写满名字的墙” |
+| [39](39-vienna-hofburg.md) | 20 | [维也纳霍夫堡和维也纳大学](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm52.html) | 已交付 | 住着两千多间房的皇宫，皇帝自己睡的，是一张铁床。 | 鎏金 #BF9B30，配铁灰 | 庭院里的蓝躺椅；街上的马车 | 无 | 长长的镀金桌饰，“皇帝睡铁床” |
+| [40](40-vienna-schonbrunn.md) | 21 | [维也纳美泉宫](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm54.html) | 已交付 | 逛完皇帝的夏宫，我只记住了一只松鼠。 | 雨青 #6E8C86，配松鼠棕 | 红松鼠；雨前的青色圆顶教堂 | 无 | 红松鼠，“我只记住了它” |
+| [41](41-vienna-museums.md) | 23 | [维也纳双子博物馆](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm5a.html) | 已交付 | 一个盐罐子，被人偷走，埋进了森林。 | 黑底金 #D4A017，配蝴蝶蓝 | 博物馆外景；博物馆大厅的穹顶 | 2003 年博物馆夜景 | 金盐罐，“它被埋进过森林” |
 
 ## 其余各篇（按博客顺序）
 
 | 博客序号 | 篇名 / 博客链接 | 状态 | 备注 |
 |---|---|---|---|
 | 1 | [欧游札记之火舞西班牙（Day1广州—巴塞罗那）](https://nightsmeet.github.io/blog/posts/2020-02-05-02yp41.html) | 不做 | **不建议**：全是飞行、接机、入住，没有景点；只有 1 张照片（圣家堂，第 3 篇会讲） |
-| 4 | [欧游札记之火舞西班牙(Day4巴塞罗那—蒙特惠奇城堡—巴塞罗那历史博物馆—诺坎普球场)](https://nightsmeet.github.io/blog/posts/2020-02-06-02yp4r.html) | 待写 | 可做 |
-| 5 | [欧游札记之火舞西班牙(Day5塞维利亚—闲逛)](https://nightsmeet.github.io/blog/posts/2020-02-06-02yp4s.html) | 待写 | 可做，素材偏少：8 张照片，偏少 |
-| 7 | [欧游札记之火舞西班牙（Day7塞维利亚—西印度群岛综合档案馆—都市阳伞）](https://nightsmeet.github.io/blog/posts/2020-02-07-02yp4v.html) | 待写 | 可做，素材偏少：8 张照片，偏少，但都市阳伞和铸铁财宝箱有看点 |
-| 8 | [欧游札记之火舞西班牙（Day8格拉纳达—格拉纳达大教堂及王室礼拜堂—阿尔拜辛老城区）](https://nightsmeet.github.io/blog/posts/2020-02-07-02yp4w.html) | 待写 | 可做 |
 | 11 | [欧游札记之火舞西班牙（Day11马德里——丽池公园）](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp55.html) | 不做 | **不建议**：只有 3 张照片，原文也只是傍晚闲逛，连是否是丽池公园都不确定 |
-| 14 | [欧游札记之火舞西班牙（Day14-15马德里——普拉多博物馆——马约尔广场——太阳门广场）](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp58.html) | 待写 | 可做，素材偏少：主角是普拉多博物馆，但馆内不许拍照，7 张照片都是广场和街头；可改以马约尔广场、熊抱树为主 |
-| 15 | [欧游札记之哈布斯堡荣光(Day1广州—慕尼黑—布拉格)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm0m.html) | 待写 | 可做，素材偏少：基本是大巴路途，只有 4 张照片；适合做成半分钟左右的引子，撑不满两分钟 |
-| 18 | [欧游札记之哈布斯堡荣光(Day4布拉格—犹太区—高堡区—CK小镇)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm4s.html) | 待写 | 可做 |
-| 20 | [欧游札记之哈布斯堡荣光(Day6维也纳—维也纳大学—霍夫堡—市政厅)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm52.html) | 待写 | 可做 |
-| 21 | [欧游札记之哈布斯堡荣光(Day7维也纳—美泉宫)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm54.html) | 待写 | 可做，素材偏少：7 张照片，偏少；美泉宫本身值得做 |
-| 23 | [欧游札记之哈布斯堡荣光(Day9维也纳—自然史博物馆—艺术史博物馆)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm5a.html) | 待写 | 可做：134 张照片，多为藏品，需要大幅取舍 |
 | 25 | [欧游札记之哈布斯堡荣光(Day11萨尔茨堡—慕尼黑)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm5f.html) | 待写 | 可做 |
 | 27 | [欧游札记之意大利朝圣(DAY1米兰)](https://nightsmeet.github.io/blog/posts/2017-06-01-02wzgb.html) | 不做 | **不建议**：只有 2 张照片，内容是抵达和入住；米兰在第 31 篇有完整的一天 |
 | 29 | [欧游札记之意大利朝圣(DAY3瑞士交通博物馆)](https://nightsmeet.github.io/blog/posts/2017-06-03-02wzii.html) | 待写 | 可做，素材偏少：9 张照片，偏少 |
