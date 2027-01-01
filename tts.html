@@ -245,6 +245,7 @@ async function pack(meta,out,fname="lao-audio.zip"){
 }
 $("sh").onclick=()=>navigator.share({files:[zipFile]}).catch(()=>{});
 /* ---- 导出给 Claude：把文件画成一屏屏像素，截图（PNG）后可无损还原 ----
+   显示时把正文整个隐藏，免得截图工具给密钥框打的遮挡盖住数据。
    每屏开头 64 字节：LTX1, 文件总长, 文件 CRC32, 本屏起点, 本屏长度, 本屏 CRC32, 第几屏, 共几屏, 画布宽, 画布高, 文件名。
    之后每个像素的 R、G、B 各放 1 字节，按行从左到右。 */
 let scr=null;
@@ -261,7 +262,7 @@ function shot(){
   const src=k=>k<64?hd[k]:k-64<len?part[k-64]:0;
   for(let p=0,k=0;p<d.length;p+=4,k+=3){d[p]=src(k);d[p+1]=src(k+1);d[p+2]=src(k+2);d[p+3]=255}
   g.putImageData(im,0,0);document.title=`导出 第 ${scr.i+1}/${n} 屏 · ${name}`}
-function shut(){if(!scr)return;$("ov").hidden=true;document.documentElement.style.overflow="";document.title=scr.title;tell(`屏幕导出已关闭（${scr.name}，${(scr.u.length/1048576).toFixed(1)} MB，共 ${scr.n} 屏）。`);scr=null}
+function shut(){if(!scr)return;$("ov").hidden=true;document.querySelector("main").style.display="";document.documentElement.style.overflow="";document.title=scr.title;tell(`屏幕导出已关闭（${scr.name}，${(scr.u.length/1048576).toFixed(1)} MB，共 ${scr.n} 屏）。`);scr=null}
 $("sx").onclick=async()=>{
   if(busy||!done.size)return;
   const all=T.length&&T.every(t=>done.has(t));
@@ -269,7 +270,7 @@ $("sx").onclick=async()=>{
   else await pack({voice:MODEL+" / "+VOICE,progress:true},Object.fromEntries(done),"lao-progress.zip");
   const u=new Uint8Array(await zipFile.arrayBuffer());
   scr={u,name:zipFile.name,i:0,crc:crc(u),title:document.title};
-  document.documentElement.style.overflow="hidden";$("ov").hidden=false;if(document.activeElement)document.activeElement.blur();shot()};
+  document.documentElement.style.overflow="hidden";document.querySelector("main").style.display="none";$("ov").hidden=false;if(document.activeElement)document.activeElement.blur();shot()};
 $("ov").onclick=()=>{if(scr&&scr.i<scr.n-1){scr.i++;shot()}};
 document.addEventListener("keydown",e=>{if(!scr)return;
   if(e.key==="Escape")shut();
