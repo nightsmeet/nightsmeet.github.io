@@ -2,7 +2,7 @@
 
 状态：待写 / 已交付 / 已确认 / 不做。编号按交付先后排，博客序号按博客目录排。
 
-进度：已确认 21 集，已交付待确认 40 集（博客第 12 篇拆成托莱多、马德里王宫两集，第 35 篇拆成五渔村、比萨两集）。
+进度：已确认 21 集，已交付待确认 49 集（博客第 12 篇拆成托莱多、马德里王宫两集，第 35 篇拆成五渔村、比萨两集）。
 
 ## 已完成脚本
 
@@ -69,6 +69,15 @@
 | [59](59-cannes.md) | 56 | [戛纳](https://nightsmeet.github.io/blog/posts/2015-11-10-02vxme.html) | 已交付 | 戛纳的红地毯，大清早，一个人也没有。 | 清晨沙滩米 #D8C3A0，配一点地毯红 | 清晨的海滩；海湾和游艇 | 无 | 空沙滩，“红地毯上没有人” |
 | [60](60-grasse.md) | 57 | [格拉斯香水小镇](https://nightsmeet.github.io/blog/posts/2015-11-11-02vxmf.html) | 已交付 | 世界香水之都，当年，是个臭烘烘的地方。 | 琥珀金 #D39B3A，配花瓣紫 | 黑金色的小香水瓶；车站边的野花 | 十六世纪的皮革作坊 | 黑金色香水瓶，“它是被臭味逼出来的” |
 | [61](61-saint-paul-de-vence.md) | 58 | [圣保罗德旺斯](https://nightsmeet.github.io/blog/posts/2015-11-13-02vxmd.html) | 已交付 | 这儿的店主，好像不太想把东西卖给你。 | 藤叶绿 #6F8F3A，配三角梅玫红 | 开满花的屋角；墙边的泉水 | 无 | 爬满藤的房子，“这儿的人不着急” |
+| [62](62-annecy-palais.md) | 60 | [阿讷西小岛宫](https://nightsmeet.github.io/blog/posts/2015-11-18-02vyk7.html) | 已交付 | 这座房子，住过贵族，也关过犯人。 | 河水翡翠 #3C8C7A，配石墙灰 | 河里的天鹅；河边的咖啡馆和小岛宫 | 无 | 小岛宫船头，“防贼，也防逃” |
+| [63](63-annecy-castle.md) | 61 | [阿讷西城堡](https://nightsmeet.github.io/blog/posts/2015-11-19-02vyk9.html) | 已交付 | 这是两条美人鱼的骨头。你先别急着划走。 | 化石赭 #B98A5E，配鱼鳞瓦红 | 从城堡望小城和湖；湖湾 | 无 | 化石，“真的有美人鱼？” |
+| [64](64-paris-notre-dame.md) | 63 | [巴黎圣母院里面](https://nightsmeet.github.io/blog/posts/2015-11-23-02vyrl.html) | 已交付 | 这些照片，是巴黎圣母院着火前四年拍的。 | 花窗蓝红 #3B4C9B，配石柱暖灰 | 塞纳河的游船；彩色玻璃窗 | 无 | 木头模型的尖塔，“着火之前” |
+| [65](65-paris-montmartre.md) | 64 | [巴黎歌剧院和圣心堂](https://nightsmeet.github.io/blog/posts/2015-11-24-02vyrp.html) | 已交付 | 巴黎歌剧院的地底下，真的有一池水。 | 歌剧院铜绿 #6FA08B，配傍晚金 | 俯瞰巴黎；傍晚的圣心堂 | 十九世纪的地下水池 | 歌剧院，“地底下有一池水” |
+| [66](66-edinburgh.md) | 66 | [爱丁堡](https://nightsmeet.github.io/blog/posts/2015-10-11-02vurk.html) | 已交付 | 飞了近二十个小时，我们只有一个钟头。 | 苏格兰雨灰 #6E7478，配格子裙红 | 雨后街头远望山丘；教堂的彩窗 | 无 | 城堡的石墙，“只有一个钟头” |
+| [67](67-glasgow-windermere.md) | 67 | [格拉斯哥大学和温德米尔湖](https://nightsmeet.github.io/blog/posts/2015-10-12-02vuun.html) | 已交付 | 这所大学，把学生的名字，做进了大门里。 | 清晨霞粉 #D9A79B，配湖水蓝 | 清晨的河面；湖边的海鸥 | 无 | 校门，“名字都在门上” |
+| [68](68-manchester-birmingham.md) | 68 | [曼彻斯特](https://nightsmeet.github.io/blog/posts/2015-10-13-02vuwr.html) | 已交付 | 披头士去这家饭店吃饭，被拦在了门外。 | 红砖色 #A5533F，配雨天灰 | 白色大理石像；大学的草坪 | 1904 年的饭店餐厅 | 饭店门脸，“披头士被拦在门外” |
+| [69](69-london-buckingham.md) | 71 | [伦敦白金汉宫](https://nightsmeet.github.io/blog/posts/2015-10-16-02vv37.html) | 已交付 | 白金汉宫外头，住着一群鸭子。 | 卫兵红 #B3262E，配草地绿 | 广场的喷泉；河边的天空 | 无 | 草地上的鸭子，“白金汉宫的邻居” |
+| [70](70-windsor.md) | 72 | [温莎城堡](https://nightsmeet.github.io/blog/posts/2015-10-17-02vv3a.html) | 已交付 | 这座城堡的地板，是翻过来铺的。 | 城堡石灰 #B9B2A3，配橡木棕 | 伦敦塔桥；城堡大门和天空 | 1990 年代的修复工地，只见手 | 城堡大门，“地板是翻过来的” |
 
 ## 其余各篇（按博客顺序）
 
@@ -77,14 +86,5 @@
 | 1 | [欧游札记之火舞西班牙（Day1广州—巴塞罗那）](https://nightsmeet.github.io/blog/posts/2020-02-05-02yp41.html) | 不做 | **不建议**：全是飞行、接机、入住，没有景点；只有 1 张照片（圣家堂，第 3 篇会讲） |
 | 11 | [欧游札记之火舞西班牙（Day11马德里——丽池公园）](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp55.html) | 不做 | **不建议**：只有 3 张照片，原文也只是傍晚闲逛，连是否是丽池公园都不确定 |
 | 27 | [欧游札记之意大利朝圣(DAY1米兰)](https://nightsmeet.github.io/blog/posts/2017-06-01-02wzgb.html) | 不做 | **不建议**：只有 2 张照片，内容是抵达和入住；米兰在第 31 篇有完整的一天 |
-| 60 | [欧游札记之徜徉法兰西(DAY10.1阿讷西小岛宫)](https://nightsmeet.github.io/blog/posts/2015-11-18-02vyk7.html) | 待写 | 可做 |
-| 61 | [欧游札记之徜徉法兰西(DAY10.2阿讷西城堡)](https://nightsmeet.github.io/blog/posts/2015-11-19-02vyk9.html) | 待写 | 可做 |
-| 63 | [欧游札记之徜徉法兰西(DAY11.1巴黎巴士底广场-圣母院)](https://nightsmeet.github.io/blog/posts/2015-11-23-02vyrl.html) | 待写 | 可做 |
-| 64 | [欧游札记之徜徉法兰西(DAY11.2加尼叶歌剧院-红磨坊-圣心堂)](https://nightsmeet.github.io/blog/posts/2015-11-24-02vyrp.html) | 待写 | 可做 |
 | 65 | [欧游札记之徜徉法兰西(DAY12巴黎十三区塞纳河-后记)](https://nightsmeet.github.io/blog/posts/2015-11-25-02vyrq.html) | 不做 | **不建议**：全系列后记，正文是致谢和行程单，只有 3 张照片 |
-| 66 | [欧游札记之英国大学路(第一日 爱丁堡一瞥)](https://nightsmeet.github.io/blog/posts/2015-10-11-02vurk.html) | 待写 | 可做，素材偏少：6 张照片，其中 1 张尺寸很小 |
-| 67 | [欧游札记之英国大学路(第二日格拉斯哥大学&温德米尔湖)](https://nightsmeet.github.io/blog/posts/2015-10-12-02vuun.html) | 待写 | 可做 |
-| 68 | [欧游札记之英国大学路(第三日 曼联主场&伯明翰大学)](https://nightsmeet.github.io/blog/posts/2015-10-13-02vuwr.html) | 待写 | 可做 |
-| 71 | [欧游札记之英国大学路(第六日 大笨钟&白金汉宫)](https://nightsmeet.github.io/blog/posts/2015-10-16-02vv37.html) | 待写 | 可做 |
-| 72 | [欧游札记之英国大学路(第七日 伦敦塔&温莎古堡)](https://nightsmeet.github.io/blog/posts/2015-10-17-02vv3a.html) | 待写 | 可做 |
 | 73 | [仰望雨中，落泪无痕！——谨以为开博之记](https://nightsmeet.github.io/blog/posts/2015-10-10-02vujy.html) | 不做 | **不建议**：开博纪念，正文只有标题一句话，1 张图 |
