@@ -57,6 +57,8 @@ audio{width:100%}progress{width:100%;height:12px;accent-color:var(--acc)}
 <button id="ex" class="sec" disabled>导出进度</button>
 <button id="im" class="sec">导入进度</button>
 <input id="fi" type="file" accept=".zip,application/zip" hidden>
+<button id="sx" class="sec" disabled>导出给 Claude（屏幕显示）</button>
+<p class="mut" style="margin-top:6px">给 Claude 取文件用：把进度文件（全部配完时是 lao-audio.zip）画成一屏屏彩色点，Claude 截图后还原成原文件。按 → 或点屏幕翻页，Esc 退出。</p>
 <div class="msg" id="mx" role="status"></div>
 </section>
 
@@ -67,6 +69,7 @@ audio{width:100%}progress{width:100%;height:12px;accent-color:var(--acc)}
 <button id="more" class="sec" hidden>再显示 50 条</button>
 </section>
 </main>
+<div id="ov" hidden style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:99;background:#000;cursor:pointer"><canvas id="cv" style="position:absolute;left:0;top:0;image-rendering:pixelated"></canvas></div>
 <script src="tts-mp3.js"></script>
 <script>
 "use strict";
@@ -149,7 +152,7 @@ function draw(){
     d.append(p,x);$("list").append(d)}
   $("more").hidden=ks.length<=shown}
 $("more").onclick=()=>{shown+=50;draw()};
-function label(){$("ex").disabled=$("im").disabled=busy;if(!done.size)$("ex").disabled=true;if(busy)return;$("bb").textContent=redo.size?"重录 "+redo.size+" 条"+(done.size<T.length?"并继续":""):!done.size?"先配第一组试听":done.size<T.length?"声音没问题，继续配音":"重新打包"}
+function label(){$("ex").disabled=$("sx").disabled=$("im").disabled=busy;if(!done.size)$("ex").disabled=$("sx").disabled=true;if(busy)return;$("bb").textContent=redo.size?"重录 "+redo.size+" 条"+(done.size<T.length?"并继续":""):!done.size?"先配第一组试听":done.size<T.length?"声音没问题，继续配音":"重新打包"}
 
 /* ---- 主流程 ---- */
 const inner=t=>/[.,?!;:]/.test(t.replace(/[\s.?!,]+$/,""));
@@ -241,5 +244,38 @@ async function pack(meta,out,fname="lao-audio.zip"){
   $("sh").hidden=!(navigator.canShare&&navigator.canShare({files:[zipFile]}));
 }
 $("sh").onclick=()=>navigator.share({files:[zipFile]}).catch(()=>{});
+/* ---- 导出给 Claude：把文件画成一屏屏像素，截图（PNG）后可无损还原 ----
+   每屏开头 64 字节：LTX1, 文件总长, 文件 CRC32, 本屏起点, 本屏长度, 本屏 CRC32, 第几屏, 共几屏, 画布宽, 画布高, 文件名。
+   之后每个像素的 R、G、B 各放 1 字节，按行从左到右。 */
+let scr=null;
+function shot(){
+  const {u,name,i}=scr,c=$("cv"),dpr=window.devicePixelRatio||1,w=Math.floor(innerWidth*dpr),h=Math.floor(innerHeight*dpr),cap=w*h*3-64;
+  const n=Math.ceil(u.length/cap);scr.i=Math.min(i,n-1);scr.n=n;
+  const off=scr.i*cap,len=Math.min(cap,u.length-off),part=u.subarray(off,off+len);
+  const hd=new Uint8Array(64),v=new DataView(hd.buffer);hd.set([76,84,88,49]);
+  v.setUint32(4,u.length,true);v.setUint32(8,scr.crc,true);v.setUint32(12,off,true);v.setUint32(16,len,true);v.setUint32(20,crc(part),true);
+  v.setUint16(24,scr.i,true);v.setUint16(26,n,true);v.setUint16(28,w,true);v.setUint16(30,h,true);
+  const nb=new TextEncoder().encode(name).slice(0,32);hd[32]=nb.length;hd.set(nb,33);
+  c.width=w;c.height=h;c.style.width=w/dpr+"px";c.style.height=h/dpr+"px";
+  const g=c.getContext("2d",{alpha:false}),im=g.createImageData(w,h),d=im.data;
+  const src=k=>k<64?hd[k]:k-64<len?part[k-64]:0;
+  for(let p=0,k=0;p<d.length;p+=4,k+=3){d[p]=src(k);d[p+1]=src(k+1);d[p+2]=src(k+2);d[p+3]=255}
+  g.putImageData(im,0,0);document.title=`导出 第 ${scr.i+1}/${n} 屏 · ${name}`}
+function shut(){if(!scr)return;$("ov").hidden=true;document.documentElement.style.overflow="";document.title=scr.title;tell(`屏幕导出已关闭（${scr.name}，${(scr.u.length/1048576).toFixed(1)} MB，共 ${scr.n} 屏）。`);scr=null}
+$("sx").onclick=async()=>{
+  if(busy||!done.size)return;
+  const all=T.length&&T.every(t=>done.has(t));
+  if(all){const out={};for(const t of T)out[t]=done.get(t);await pack({voice:MODEL+" / "+VOICE,failed:[]},out)}
+  else await pack({voice:MODEL+" / "+VOICE,progress:true},Object.fromEntries(done),"lao-progress.zip");
+  const u=new Uint8Array(await zipFile.arrayBuffer());
+  scr={u,name:zipFile.name,i:0,crc:crc(u),title:document.title};
+  document.documentElement.style.overflow="hidden";$("ov").hidden=false;if(document.activeElement)document.activeElement.blur();shot()};
+$("ov").onclick=()=>{if(scr&&scr.i<scr.n-1){scr.i++;shot()}};
+document.addEventListener("keydown",e=>{if(!scr)return;
+  if(e.key==="Escape")shut();
+  else if(["ArrowRight","ArrowDown","PageDown"," ","Enter"].includes(e.key)){if(scr.i<scr.n-1){scr.i++;shot()}}
+  else if(["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){if(scr.i>0){scr.i--;shot()}}
+  else return;e.preventDefault()});
+addEventListener("resize",()=>{if(scr)shot()});
 </script>
 </body></html>
