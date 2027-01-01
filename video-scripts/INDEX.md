@@ -2,7 +2,7 @@
 
 状态：待写 / 已交付 / 已确认 / 不做。编号按交付先后排，博客序号按博客目录排。
 
-进度：已确认 21 集，已交付待确认 20 集（博客第 12 篇拆成托莱多、马德里王宫两集，第 35 篇拆成五渔村、比萨两集）。
+进度：已确认 21 集，已交付待确认 30 集（博客第 12 篇拆成托莱多、马德里王宫两集，第 35 篇拆成五渔村、比萨两集）。
 
 ## 已完成脚本
 
@@ -49,6 +49,16 @@
 | [39](39-vienna-hofburg.md) | 20 | [维也纳霍夫堡和维也纳大学](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm52.html) | 已交付 | 住着两千多间房的皇宫，皇帝自己睡的，是一张铁床。 | 鎏金 #BF9B30，配铁灰 | 庭院里的蓝躺椅；街上的马车 | 无 | 长长的镀金桌饰，“皇帝睡铁床” |
 | [40](40-vienna-schonbrunn.md) | 21 | [维也纳美泉宫](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm54.html) | 已交付 | 逛完皇帝的夏宫，我只记住了一只松鼠。 | 雨青 #6E8C86，配松鼠棕 | 红松鼠；雨前的青色圆顶教堂 | 无 | 红松鼠，“我只记住了它” |
 | [41](41-vienna-museums.md) | 23 | [维也纳双子博物馆](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm5a.html) | 已交付 | 一个盐罐子，被人偷走，埋进了森林。 | 黑底金 #D4A017，配蝴蝶蓝 | 博物馆外景；博物馆大厅的穹顶 | 2003 年博物馆夜景 | 金盐罐，“它被埋进过森林” |
+| [42](42-munich-bmw.md) | 25 | [慕尼黑宝马博物馆](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm5f.html) | 已交付 | 造宝马的工厂，有几年，是靠卖锅活下来的。 | 金属银 #B8BEC4，配鹅黄 | 宝马世界的玻璃顶；慕尼黑的老广场 | 无 | 黄色小车，“车门在哪儿？” |
+| [43](43-lucerne-transport.md) | 29 | [瑞士交通博物馆](https://nightsmeet.github.io/blog/posts/2017-06-03-02wzii.html) | 已交付 | 带我们去博物馆的，是一只水鸭妈妈。 | 雾湖青灰 #7F9AA3，配火车红 | 湖边的水鸭；湖面和云 | 无 | 黑色蒸汽机车，“雨天去哪儿？” |
+| [44](44-rigi.md) | 30 | [瑞士瑞吉山](https://nightsmeet.github.io/blog/posts/2017-06-04-02wzij.html) | 已交付 | 爬到瑞士的山顶，我们看见了一片白。 | 雾白 #E6ECEC，配小火车红 | 湖上的早晨；湖边的人家 | 无 | 登山小火车，“山顶什么也没有” |
+| [45](45-milan.md) | 31 | [米兰](https://nightsmeet.github.io/blog/posts/2017-06-05-02wzik.html) | 已交付 | 一颗炸弹，炸塌了整间屋子，偏偏这面墙，没倒。 | 大理石粉白 #E9DDD3，配壁画赭 | 屋顶望城市；玻璃长廊的穹顶 | 1943 年轰炸后的食堂 | 《最后的晚餐》，“炸弹没炸倒它” |
+| [46](46-verona.md) | 32 | [维罗纳](https://nightsmeet.github.io/blog/posts/2017-06-05-02wzl3.html) | 已交付 | 朱丽叶的阳台，是上世纪三十年代，才装上去的。 | 情书粉 #D98C8C，配城墙砖红 | 河边的天空；窗前的花 | 无 | 院墙上的阳台，“这个阳台是假的” |
+| [47](47-rome-trevi.md) | 37 | [罗马许愿池和万神殿](https://nightsmeet.github.io/blog/posts/2017-06-19-02wzz4.html) | 已交付 | 全世界的人，每年往这个池子里，扔一百多万欧元。 | 许愿池碧蓝 #4FB0C6，配洞石米黄 | 许愿池；万神殿穹顶 | 无 | 许愿池，“一年扔进一百多万” |
+| [48](48-rome-colosseum.md) | 40 | [罗马斗兽场和真理之口](https://nightsmeet.github.io/blog/posts/2017-06-23-02x020.html) | 已交付 | 罗马排队最长的地方之一，是一块井盖。 | 洞石灰褐 #A58F73，配天蓝 | 三根石柱和天空；广场的方尖碑 | 古罗马斗兽场空场 | 石头脸特写，裁去游客，“撒谎就咬手” |
+| [49](49-paris-orsay.md) | 43 | [巴黎圣母院和奥赛博物馆](https://nightsmeet.github.io/blog/posts/2015-10-22-02vvly.html) | 已交付 | 凡高的自画像，挂在一座火车站里。 | 阴天鸽灰 #9AA0A6，配向阳黄 | 塞纳河；塞纳河和圣母院 | 无 | 凡高《自画像》，“他住在火车站里” |
+| [50](50-paris-orangerie-invalides.md) | 44 | [巴黎橘园和荣军院](https://nightsmeet.github.io/blog/posts/2015-10-23-02vvw1.html) | 已交付 | 一个七十多岁的老头，把自家的池塘，画满了两间屋子。 | 睡莲蓝紫 #5B6FA8，配铠甲铁黑 | 天亮前的塞纳河；日出的云 | 无 | 《睡莲》长卷，“他画了一池水” |
+| [51](51-eiffel-tower.md) | 45 | [埃菲尔铁塔](https://nightsmeet.github.io/blog/posts/2015-10-27-02vvw7.html) | 已交付 | 这座塔，本来只打算站二十年。 | 铁塔褐 #7A6248，配夜空靛蓝 | 公园的树荫；铁塔和天空 | 1888 年盖到一半的铁塔 | 铁塔仰拍，“它本来该拆了” |
 
 ## 其余各篇（按博客顺序）
 
@@ -56,17 +66,7 @@
 |---|---|---|---|
 | 1 | [欧游札记之火舞西班牙（Day1广州—巴塞罗那）](https://nightsmeet.github.io/blog/posts/2020-02-05-02yp41.html) | 不做 | **不建议**：全是飞行、接机、入住，没有景点；只有 1 张照片（圣家堂，第 3 篇会讲） |
 | 11 | [欧游札记之火舞西班牙（Day11马德里——丽池公园）](https://nightsmeet.github.io/blog/posts/2020-02-08-02yp55.html) | 不做 | **不建议**：只有 3 张照片，原文也只是傍晚闲逛，连是否是丽池公园都不确定 |
-| 25 | [欧游札记之哈布斯堡荣光(Day11萨尔茨堡—慕尼黑)](https://nightsmeet.github.io/blog/posts/2018-07-18-02xm5f.html) | 待写 | 可做 |
 | 27 | [欧游札记之意大利朝圣(DAY1米兰)](https://nightsmeet.github.io/blog/posts/2017-06-01-02wzgb.html) | 不做 | **不建议**：只有 2 张照片，内容是抵达和入住；米兰在第 31 篇有完整的一天 |
-| 29 | [欧游札记之意大利朝圣(DAY3瑞士交通博物馆)](https://nightsmeet.github.io/blog/posts/2017-06-03-02wzii.html) | 待写 | 可做，素材偏少：9 张照片，偏少 |
-| 30 | [欧游札记之意大利朝圣(Day4瑞吉山)](https://nightsmeet.github.io/blog/posts/2017-06-04-02wzij.html) | 待写 | 可做，素材偏少：10 张照片，偏少 |
-| 31 | [欧游札记之意大利朝圣(Day5米兰)](https://nightsmeet.github.io/blog/posts/2017-06-05-02wzik.html) | 待写 | 可做 |
-| 32 | [欧游札记之意大利朝圣(Day6维罗纳&威尼斯)](https://nightsmeet.github.io/blog/posts/2017-06-05-02wzl3.html) | 待写 | 可做 |
-| 37 | [欧游札记之意大利朝圣(Day11佛罗伦萨&罗马)](https://nightsmeet.github.io/blog/posts/2017-06-19-02wzz4.html) | 待写 | 可做 |
-| 40 | [欧游札记之意大利朝圣(Day14罗马-尾声)](https://nightsmeet.github.io/blog/posts/2017-06-23-02x020.html) | 待写 | 可做 |
-| 43 | [欧游札记之徜徉法兰西(DAY2.2圣母院-奥赛博物馆-罗丹美术馆)](https://nightsmeet.github.io/blog/posts/2015-10-22-02vvly.html) | 待写 | 可做 |
-| 44 | [欧游札记之徜徉法兰西(DAY3.1橘园美术馆-荣军院-蓬皮杜艺术中心)](https://nightsmeet.github.io/blog/posts/2015-10-23-02vvw1.html) | 待写 | 可做：蓬皮杜馆藏多为现代艺术，画作特写尽量不用 |
-| 45 | [欧游札记之徜徉法兰西(DAY3.2凯旋门-埃菲尔铁塔-先贤祠-卢森堡公园)](https://nightsmeet.github.io/blog/posts/2015-10-27-02vvw7.html) | 待写 | 可做，素材偏少：一篇讲四个景点，却只有 7 张照片，需收窄到一两个 |
 | 46 | [欧游札记之徜徉法兰西(DAY4.1阿维尼翁-阿尔勒)](https://nightsmeet.github.io/blog/posts/2015-10-27-02vwae.html) | 待写 | 可做，素材偏少：只有 4 张照片，故事性不错（车站全法文售票机），需反复用图 |
 | 47 | [欧游札记之徜徉法兰西(DAY4.2古罗马的阿尔勒)](https://nightsmeet.github.io/blog/posts/2015-10-28-02vwaf.html) | 待写 | 可做 |
 | 50 | [欧游札记之徜徉法兰西(DAY5.2 石头小镇-索村-阿维尼翁)](https://nightsmeet.github.io/blog/posts/2015-11-02-02vwi9.html) | 待写 | 可做 |
