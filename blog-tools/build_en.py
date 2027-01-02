@@ -39,8 +39,10 @@ for f in sorted(glob.glob(os.path.join(HERE, "en", "*.txt"))):
     want = {str(i) for i in range(len(rs))} | {"T"}
     if set(tr) != want: errors.append(f"{slug}: missing {sorted(want-set(tr))} extra {sorted(set(tr)-want)}"); continue
     for i, r in enumerate(rs):
-        r[0].insert_before(tr[str(i)])
+        par = r[0].parent
+        if tr[str(i)] != "[omit]": r[0].insert_before(tr[str(i)])  # [omit] = left out of the English version on purpose
         for n in r: n.extract()
+        if tr[str(i)] == "[omit]" and par.name == "p" and not par.get_text(strip=True) and not par.find("img"): par.decompose()
     for g in body.select(".gone"): g.string = "(The original photo has been lost)"
     for im in body.find_all("img"):
         im["src"] = im["src"].replace("../img/", "../../img/"); c = im.find_parent("figure"); c = c and c.find("figcaption"); im["alt"] = c.get_text() if c else ""
@@ -49,7 +51,7 @@ for f in sorted(glob.glob(os.path.join(HERE, "en", "*.txt"))):
     zt = s.h1.get_text(); ser = next(n for k, n in SERIES if k in zt)
     c2 = load(os.path.join(BLOG, "posts", slug + ".html"))  # fresh copy only for meta
     meta = c2.select_one(".meta"); time = re.search(r"\d{4}-\d\d-\d\d( \d\d:\d\d)?", meta.get_text()).group(0)
-    im = body.find("img"); paras = [tr[str(i)] for i in range(len(rs))]
+    im = body.find("img"); paras = [tr[str(i)] for i in range(len(rs)) if tr[str(i)] != "[omit]"]
     long_ = [x for x in paras if len(x) > 90]
     posts.append(dict(slug=slug, title=tr["T"], body=body.decode_contents(), time=time, series=ser, sina=meta.a["href"], css=css(raw),
                       img=im and im["src"].split("/")[-1], text=" ".join(paras), desc=(long_[0] if long_ else tr["T"])))
